@@ -429,7 +429,7 @@
     return best;
   }
 
-  let animating = false, anim = 0;
+  let animating = false, anim = 0, snapStart = 0, snapEnd = 0;
   function snapTo(i) {
     const list = sections();
     i = Math.max(0, Math.min(list.length - 1, i));
@@ -438,15 +438,16 @@
     const to = Math.round(sectionTop(list[i]));
     cancelAnimationFrame(anim);
     if (reduced || Math.abs(to - from) < 2) { window.scrollTo(0, to); return; }
-    const dur = Math.min(800, 380 + Math.abs(to - from) * 0.25);
+    const dur = Math.min(900, 480 + Math.abs(to - from) * 0.3);
     const t0 = performance.now();
+    snapStart = t0;
     animating = true;
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     (function step(now) {
       const t = Math.min(1, (now - t0) / dur);
       window.scrollTo(0, from + (to - from) * ease(t));
       if (t < 1) anim = requestAnimationFrame(step);
-      else { animating = false; }
+      else { animating = false; snapEnd = performance.now(); }
     })(t0);
   }
   const blocked = () => body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
@@ -455,7 +456,8 @@
   // Soft magnet: native scrolling stays free; when it stops, settle on a block.
   // Any deliberate push (one wheel notch, a short swipe) moves to the next photo.
   let anchor = 0;                                  // block we were resting on
-  const interrupt = () => { if (animating) { cancelAnimationFrame(anim); animating = false; } };
+  // only a fresh gesture (not trackpad inertia) may interrupt a running snap
+  const interrupt = () => { if (animating && performance.now() - snapStart > 450) { cancelAnimationFrame(anim); animating = false; } };
   window.addEventListener('wheel', interrupt, { passive: true });
   window.addEventListener('touchstart', interrupt, { passive: true });
 
@@ -479,7 +481,10 @@
       const delta = window.scrollY - sectionTop(list[anchor] || list[0]);
       let to = nearestIndex();
       if (to === anchor && Math.abs(delta) > 50) to = anchor + Math.sign(delta);
+      // one photo per gesture; inertia right after a snap just returns to the same photo
+      to = Math.max(anchor - 1, Math.min(anchor + 1, to));
+      if (performance.now() - snapEnd < 350) to = anchor;
       snapTo(to);
-    }, 140);
+    }, 90);
   }, { passive: true });
 })();
