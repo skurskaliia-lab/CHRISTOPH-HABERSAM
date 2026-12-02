@@ -189,8 +189,9 @@
     const tc = document.querySelector('.tc');
     const corners = [...tc.querySelectorAll('.tc__c')];
     const base = [[-CS * 1.5, -CS * 1.5], [CS * 0.5, -CS * 1.5], [CS * 0.5, CS * 0.5], [-CS * 1.5, CS * 0.5]];
-    const pos = base.map((p) => [...p]);
-    let x = innerWidth / 2, y = innerHeight / 2, angle = 0, scale = 1, target = null, last = performance.now();
+    const pos = base.map((p) => [...p]);          // rendered offset from the cursor
+    const abs = base.map(() => [0, 0]);            // absolute screen position while locked
+    let x = innerWidth / 2, y = innerHeight / 2, angle = 0, scale = 1, target = null, wasLocked = false, last = performance.now();
     document.documentElement.classList.add('has-tc');
 
     const pick = (el) => (el && el.closest ? el.closest(SEL) : null);
@@ -203,32 +204,41 @@
 
     (function loop(now) {
       const dt = Math.min(64, now - last); last = now;
-      let goal = base;
-      if (target && target.isConnected) {
+      const locked = target && target.isConnected;
+      if (locked) {
         const r = target.getBoundingClientRect();
         // breathing room around the element: generous for text links/buttons, tight for images
         const small = r.height < 80;
         const px = BW + (small ? 14 : 6);
         const py = BW + (small ? 10 : 6);
-        goal = [
-          [r.left - px - x, r.top - py - y],
-          [r.right + px - CS - x, r.top - py - y],
-          [r.right + px - CS - x, r.bottom + py - CS - y],
-          [r.left - px - x, r.bottom + py - CS - y],
+        const goal = [
+          [r.left - px, r.top - py],
+          [r.right + px - CS, r.top - py],
+          [r.right + px - CS, r.bottom + py - CS],
+          [r.left - px, r.bottom + py - CS],
         ];
         // settle rotation to the nearest quarter turn (corners are symmetric)
         angle = ((angle % 90) + 135) % 90 - 45;
-        angle += (0 - angle) * 0.2;
+        angle += (0 - angle) * 0.25;
+        if (Math.abs(angle) < 0.05) angle = 0;
+        // corners move in screen space, so the frame stays still while the pointer moves inside it
+        pos.forEach((p, i) => {
+          if (!wasLocked) { abs[i][0] = p[0] + x; abs[i][1] = p[1] + y; }
+          abs[i][0] += (goal[i][0] - abs[i][0]) * 0.3;
+          abs[i][1] += (goal[i][1] - abs[i][1]) * 0.3;
+          p[0] = abs[i][0] - x;
+          p[1] = abs[i][1] - y;
+        });
       } else {
         angle = (angle + SPIN * dt) % 360;
+        pos.forEach((p, i) => {
+          p[0] += (base[i][0] - p[0]) * 0.18;
+          p[1] += (base[i][1] - p[1]) * 0.18;
+        });
       }
-      const k = target ? 0.28 : 0.18;
-      pos.forEach((p, i) => {
-        p[0] += (goal[i][0] - p[0]) * k;
-        p[1] += (goal[i][1] - p[1]) * k;
-        corners[i].style.transform = `translate3d(${p[0]}px, ${p[1]}px, 0)`;
-      });
-      scale += ((tc.classList.contains('is-down') ? 0.9 : 1) - scale) * 0.3;
+      wasLocked = locked;
+      pos.forEach((p, i) => { corners[i].style.transform = `translate3d(${p[0]}px, ${p[1]}px, 0)`; });
+      scale += ((tc.classList.contains('is-down') && !wasLocked ? 0.9 : 1) - scale) * 0.3;
       tc.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${scale})`;
       requestAnimationFrame(loop);
     })(last);
