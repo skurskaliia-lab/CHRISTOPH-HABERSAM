@@ -169,7 +169,7 @@
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = t(el.dataset.i18nAria); if (v != null) el.setAttribute('aria-label', v); });
     if (switcher) {
       switcher.dataset.active = lang;
-      switcher.querySelectorAll('.lang__opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+
     }
   }
   function setLang(next) {
@@ -184,7 +184,7 @@
       requestAnimationFrame(() => body.classList.remove('lang-fade'));
     }, 220);
   }
-  if (switcher) switcher.querySelectorAll('.lang__opt').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  if (switcher) switcher.addEventListener('click', () => setLang(lang === 'en' ? 'de' : 'en'));
   applyLang();
   if (yearEl) document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

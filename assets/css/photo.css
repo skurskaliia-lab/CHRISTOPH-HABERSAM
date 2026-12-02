@@ -147,3 +147,9 @@ body.page-photo.is-ready:not(.menu-open):not(.curtain-in) .nav { background: rgb
 /* arriving from the gallery: the photo flies into place instead of the curtain reveal */
 html.arrive-flip .pd-frame { clip-path: none; transition: none; opacity: 0; }
 html.arrive-flip .pd-frame.is-landed { opacity: 1; }
+
+/* soft corners */
+.pd-frame { border-radius: var(--r); }
+body.is-ready .pd-frame { clip-path: inset(0 0 0 0 round var(--r)); }
+.pd-crop__frame, .pd-next__img, .pd-order { border-radius: var(--r); }
+.pd-next.is-in .pd-next__img { clip-path: inset(0 0 0 0 round var(--r)); }

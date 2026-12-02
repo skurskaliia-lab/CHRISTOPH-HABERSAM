@@ -36,11 +36,14 @@
   <!-- ============ NAVBAR ============ -->
   <header class="nav">
     <a class="nav__brand nav__fly" href="#top"><span class="split">Christoph Habersam</span></a>
-    <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
-      <span class="lang__knob" aria-hidden="true"></span>
-      <button class="lang__opt" type="button" data-lang="en" aria-pressed="true" lang="en"><svg class="flag" viewBox="0 0 60 30" width="20" height="12" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="fl-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fl-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></button>
-      <button class="lang__opt" type="button" data-lang="de" aria-pressed="false" lang="de"><svg class="flag" viewBox="0 0 5 3" width="20" height="12" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>DE</span></button>
-    </div>
+    <button class="lang" type="button" data-active="en" aria-label="Language: English — switch to German" data-i18n-aria="lang.toggle">
+      <span class="lang__label lang__label--en" aria-hidden="true">En</span>
+      <span class="lang__label lang__label--de" aria-hidden="true">De</span>
+      <span class="lang__knob" aria-hidden="true">
+        <span class="lang__flag lang__flag--en"><svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="fl-uk-t"><path d="M15,15h15v15zv15h-15zh-15v-15zv-15h15z"/></clipPath><path d="M0,0h30v30h-30z" fill="#012169"/><path d="M0,0 30,30M30,0 0,30" stroke="#fff" stroke-width="5"/><path d="M0,0 30,30M30,0 0,30" clip-path="url(#fl-uk-t)" stroke="#C8102E" stroke-width="3"/><path d="M15,0v30M0,15h30" stroke="#fff" stroke-width="8"/><path d="M15,0v30M0,15h30" stroke="#C8102E" stroke-width="4.5"/></svg></span>
+        <span class="lang__flag lang__flag--de"><svg viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="1" fill="#000"/><rect y="1" width="3" height="1" fill="#DD0000"/><rect y="2" width="3" height="1" fill="#FFCE00"/></svg></span>
+      </span>
+    </button>
     <button class="nav__about" type="button" aria-expanded="false" aria-controls="about-panel">
       <span class="nav__about-text"><span data-i18n="nav.about">About</span><span data-i18n="nav.close">Close</span></span>
       <i class="nav__plus" aria-hidden="true"></i>

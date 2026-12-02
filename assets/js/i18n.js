@@ -5,6 +5,7 @@ window.CH_I18N = {
     'nav.about': 'About',
     'nav.close': 'Close',
     'lang.label': 'Language',
+    'lang.toggle': 'Language: English — switch to German',
 
     'about.quote': '“Telling stories through images, expressing my Weltschmerz, taking nice? photos, capturing light just to show it to you? Honestly, I don’t really know what I’m doing here. All the more reason I’m truly grateful to share a glimpse of my work with you…”',
     'about.lead': '<strong>Chris Habersam</strong> is an independent artist and photographer from Austria',
@@ -63,6 +64,7 @@ window.CH_I18N = {
     'nav.about': 'Über mich',
     'nav.close': 'Schließen',
     'lang.label': 'Sprache',
+    'lang.toggle': 'Sprache: Deutsch — auf Englisch wechseln',
 
     'about.quote': '„Geschichten in Bildern erzählen, meinen Weltschmerz ausdrücken, schöne? Fotos machen, Licht einfangen, nur um es dir zu zeigen? Ehrlich gesagt weiß ich nicht so genau, was ich hier eigentlich mache. Umso dankbarer bin ich, dir einen kleinen Einblick in meine Arbeit geben zu dürfen …“',
     'about.lead': '<strong>Chris Habersam</strong> ist ein unabhängiger Künstler und Fotograf aus Österreich',
