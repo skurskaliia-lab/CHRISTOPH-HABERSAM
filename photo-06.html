@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiding — Christoph Habersam</title>
+  <meta name="description" content="Hiding — a photograph by Christoph Habersam (Colour · Portrait). Signed, numbered fine art print in four formats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/photo.css">
+  <script>
+    /* page-transition flags set by the previous page (see common.js) — applied before first paint */
+    try {
+      var t = sessionStorage.getItem('ch-arrive');
+      if (t) document.documentElement.classList.add('arrive-' + t);
+    } catch (e) {}
+  </script>
+</head>
+<body class="page-photo">
+
+
+  <div class="curtain" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav">
+    <a class="nav__brand nav__fly" href="index.html" data-transition="curtain"><span class="split">Christoph Habersam</span></a>
+    <button class="lang" type="button" data-active="en" aria-label="Language: English — switch to German" data-i18n-aria="lang.toggle">
+      <span class="lang__label lang__label--en" aria-hidden="true">En</span>
+      <span class="lang__label lang__label--de" aria-hidden="true">De</span>
+      <span class="lang__knob" aria-hidden="true">
+        <span class="lang__flag lang__flag--en"><svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="fl-uk-t"><path d="M15,15h15v15zv15h-15zh-15v-15zv-15h15z"/></clipPath><path d="M0,0h30v30h-30z" fill="#012169"/><path d="M0,0 30,30M30,0 0,30" stroke="#fff" stroke-width="5"/><path d="M0,0 30,30M30,0 0,30" clip-path="url(#fl-uk-t)" stroke="#C8102E" stroke-width="3"/><path d="M15,0v30M0,15h30" stroke="#fff" stroke-width="8"/><path d="M15,0v30M0,15h30" stroke="#C8102E" stroke-width="4.5"/></svg></span>
+        <span class="lang__flag lang__flag--de"><svg viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="1" fill="#000"/><rect y="1" width="3" height="1" fill="#DD0000"/><rect y="2" width="3" height="1" fill="#FFCE00"/></svg></span>
+      </span>
+    </button>
+    <button class="nav__about" type="button" aria-expanded="false" aria-controls="about-panel" data-cursor-focus=".nav__about-inner">
+      <span class="nav__about-inner">
+        <span class="nav__about-text"><span data-i18n="nav.about">About</span><span data-i18n="nav.close">Close</span></span>
+        <i class="nav__plus" aria-hidden="true"></i>
+      </span>
+    </button>
+  </header>
+
+  <!-- ============ ABOUT OVERLAY ============ -->
+  <div class="menu" id="about-panel" aria-hidden="true" role="dialog" aria-label="About">
+    <div class="menu__bg"></div>
+    <div class="menu__panel">
+      <div class="about">
+        <figure class="about__portrait ab-in">
+          <img src="assets/img/chris-portrait.webp" alt="Chris Habersam" loading="lazy" decoding="async">
+        </figure>
+
+        <h2 class="about__lead"><span class="mask"><span data-i18n="about.lead"><strong>Chris Habersam</strong> is an independent artist and photographer from Austria</span></span></h2>
+
+        <figure class="about__quote ab-in">
+          <svg class="about__qm" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 26V16L10 2h6l-5 12h5v12zM22 26V16L30 2h6l-5 12h5v12z" fill="currentColor"/></svg>
+          <blockquote data-i18n="about.quote">Telling stories through images, expressing my Weltschmerz, taking nice photos, capturing light just to show it to you? Honestly, I don’t really know what I’m doing here. All the more reason I’m truly grateful to share a glimpse of my work with you…</blockquote>
+          <svg class="about__qm about__qm--r" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 26V16L10 2h6l-5 12h5v12zM22 26V16L30 2h6l-5 12h5v12z" fill="currentColor"/></svg>
+        </figure>
+
+        <div class="about__body ab-in">
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+          <p data-i18n="about.p4"></p>
+          <p data-i18n="about.p5"></p>
+        </div>
+
+        <div class="about__cta ab-in">
+          <a class="about__btn" href="mailto:hello@christophhabersam.com"><span data-i18n="about.cta">Get in touch</span> <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
+          <a class="about__link" href="https://www.instagram.com/ch_chrishabersam/" target="_blank" rel="noopener"><span data-i18n="about.ig">Follow on Instagram</span> <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
+        </div>
+
+        <div class="about__cols">
+          <div class="about__col">
+            <h3 data-i18n="footer.contact">Contact</h3>
+            <p><a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a><br>
+               <a href="tel:+430000000000">+43 000 000 0000</a><br><span data-i18n="footer.place">Salzburg, Austria</span></p>
+          </div>
+          <div class="about__col">
+            <h3 data-i18n="footer.follow">Follow</h3>
+            <p><a href="https://www.instagram.com/ch_chrishabersam/" target="_blank" rel="noopener">Instagram</a><br>
+               <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a></p>
+          </div>
+          <div class="about__col">
+            <h3 data-i18n="footer.prints">Prints</h3>
+            <p data-i18n="footer.prints.text">Archival pigment prints on Hahnemühle Photo Rag, signed and numbered. Editions of 25 per format. Shipping worldwide.</p>
+          </div>
+        </div>
+        <div class="about__foot">© <span class="js-year">2026</span> Chris Habersam</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TARGET CURSOR ============ -->
+  <div class="tc" aria-hidden="true">
+    <span class="tc__dot"></span>
+    <span class="tc__c tc__c--tl"></span>
+    <span class="tc__c tc__c--tr"></span>
+    <span class="tc__c tc__c--br"></span>
+    <span class="tc__c tc__c--bl"></span>
+  </div>
+
+  <!-- ============ PHOTO DETAIL ============ -->
+  <main class="pd" id="top" data-price="340">
+    <section class="pd-hero">
+      <div class="pd-hero__media">
+        <div class="pd-frame" style="--ratio: 0.6562">
+          <img class="pd-frame__img js-hero" src="assets/img/photo-06.webp" alt="Hiding — a woman in black crouching against a stone wall among litter, her hand over her mouth, photograph by Christoph Habersam" decoding="async">
+        </div>
+      </div>
+
+      <div class="pd-hero__info">
+        <div class="work__meta pd-in" style="--d:0"><span><span data-i18n="work.no">No.</span> 06</span><span data-i18n="term.Colour">Colour</span><span data-i18n="term.Portrait">Portrait</span></div>
+        <h1 class="pd-title"><span class="mask"><span>Hiding</span></span></h1>
+        <p class="pd-lead pd-in" style="--d:2" data-i18n="pd.lead">Crouched against a stone wall, a hand over her mouth, she looks out from the shadow as if from a hiding place.</p>
+
+        <div class="pd-buy pd-in" style="--d:3">
+          <div class="pd-buy__row">
+            <span class="pd-buy__label" data-i18n="pd.print">Fine art print</span>
+            <span class="work__price pd-price" aria-live="polite"><span class="js-price">€ 320</span></span>
+          </div>
+          <fieldset class="work__formats pd-formats">
+            <legend data-i18n="work.formats">Print format</legend>
+          </fieldset>
+          <a class="pd-order js-order" href="mailto:hello@christophhabersam.com"><span data-i18n="work.order">Order print</span> <i><svg class="arrow" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
+          <p class="pd-note" data-i18n="pd.note">Signed and numbered · Edition of 25 per format · Ships worldwide</p>
+        </div>
+
+        <dl class="pd-specs pd-in" style="--d:4">
+          <div><dt data-i18n="pd.category">Category</dt><dd data-i18n="pd.category.v">Colour · Portrait</dd></div>
+          <div><dt data-i18n="pd.series">Series</dt><dd data-i18n="pd.series.v">Tension</dd></div>
+          <div><dt data-i18n="pd.printtype">Print</dt><dd data-i18n="pd.printtype.v">Archival pigment print</dd></div>
+          <div><dt data-i18n="pd.paper">Paper</dt><dd>Hahnemühle Photo Rag</dd></div>
+          <div><dt data-i18n="pd.formats">Formats</dt><dd>30×40 — 70×100 cm</dd></div>
+          <div><dt data-i18n="pd.edition">Edition</dt><dd data-i18n="pd.edition.v">25 per format, signed</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="pd-story">
+      <p class="pd-kicker pd-sv" data-i18n="pd.aboutphoto">About the photograph</p>
+      <p class="pd-story__text pd-sv" data-i18n="pd.story1">Light falls only on the face and the hands; everything else sinks into black and debris. Is she hiding — or waiting?</p>
+      <p class="pd-story__text pd-story__text--small pd-sv" data-i18n="pd.story2">A staged portrait built from a real place, part of the series about the quiet tension between people and their surroundings.</p>
+    </section>
+
+    <section class="pd-details" aria-label="Details">
+      <p class="pd-kicker pd-sv" data-i18n="pd.details">Details</p>
+      <div class="pd-details__grid">
+        <figure class="pd-crop pd-sv" style="--pos: 60% 28%; --zoom: 2.4">
+          <div class="pd-crop__frame"><img src="assets/img/photo-06.webp" alt="" loading="lazy" decoding="async"></div>
+          <figcaption><span>01</span> <b data-i18n="pd.crop1">The eyes</b></figcaption>
+        </figure>
+        <figure class="pd-crop pd-sv" style="--pos: 62% 55%; --zoom: 2.4">
+          <div class="pd-crop__frame"><img src="assets/img/photo-06.webp" alt="" loading="lazy" decoding="async"></div>
+          <figcaption><span>02</span> <b data-i18n="pd.crop2">The hands</b></figcaption>
+        </figure>
+        <figure class="pd-crop pd-sv" style="--pos: 30% 80%; --zoom: 2.2">
+          <div class="pd-crop__frame"><img src="assets/img/photo-06.webp" alt="" loading="lazy" decoding="async"></div>
+          <figcaption><span>03</span> <b data-i18n="pd.crop3">The debris</b></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pd-next">
+      <a class="pd-next__link" href="photo-07.html" data-transition="curtain" data-cursor-focus=".pd-next__name">
+        <span class="pd-kicker" data-i18n="pd.next">Next photograph</span>
+        <span class="pd-next__row">
+          <span class="pd-next__title"><span class="pd-next__num">07</span><span class="pd-next__name">Ace of Diamonds</span></span>
+          <span class="pd-next__img"><img src="assets/img/photo-07.webp" alt="" loading="lazy" decoding="async"></span>
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__col" id="prints">
+        <h3 data-i18n="footer.prints">Prints</h3>
+        <p data-i18n="footer.prints.text">Archival pigment prints on Hahnemühle Photo Rag, signed and numbered. Editions of 25 per format. Shipping worldwide.</p>
+      </div>
+      <div class="footer__col" id="about">
+        <h3 data-i18n="footer.about">About</h3>
+        <p data-i18n="footer.about.text">Chris Habersam is an independent artist and photographer from Austria.</p>
+      </div>
+      <div class="footer__col">
+        <h3 data-i18n="footer.contact">Contact</h3>
+        <p><a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a><br>
+           <a href="tel:+430000000000">+43 000 000 0000</a><br>
+           <span data-i18n="footer.place">Salzburg, Austria</span></p>
+      </div>
+      <div class="footer__col">
+        <h3 data-i18n="footer.follow">Follow</h3>
+        <p><a href="https://www.instagram.com/ch_chrishabersam/" target="_blank" rel="noopener">Instagram</a><br>
+           <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a></p>
+      </div>
+    </div>
+    <div class="footer__name" aria-hidden="true">
+      <span>Christoph Habersam</span>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span class="js-year">2026</span> Christoph Habersam</span>
+      <a href="#top" class="js-top" data-i18n="footer.top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script>
+    /* page texts */
+    Object.assign(CH_I18N.en, {"pd.lead": "Crouched against a stone wall, a hand over her mouth, she looks out from the shadow as if from a hiding place.", "pd.story1": "Light falls only on the face and the hands; everything else sinks into black and debris. Is she hiding — or waiting?", "pd.story2": "A staged portrait built from a real place, part of the series about the quiet tension between people and their surroundings.", "pd.category.v": "Colour · Portrait", "pd.series.v": "Tension", "pd.crop1": "The eyes", "pd.crop2": "The hands", "pd.crop3": "The debris"});
+    Object.assign(CH_I18N.de, {"pd.lead": "An eine Steinmauer gekauert, eine Hand vor dem Mund, blickt sie aus dem Schatten wie aus einem Versteck.", "pd.story1": "Licht fällt nur auf Gesicht und Hände; alles andere versinkt in Schwarz und Schutt. Versteckt sie sich – oder wartet sie?", "pd.story2": "Ein inszeniertes Porträt an einem realen Ort, Teil der Serie über die leise Spannung zwischen Menschen und ihrer Umgebung.", "pd.category.v": "Farbe · Porträt", "pd.series.v": "Spannung", "pd.crop1": "Die Augen", "pd.crop2": "Die Hände", "pd.crop3": "Der Schutt"});
+  </script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/photo.js"></script>
+</body>
+</html>

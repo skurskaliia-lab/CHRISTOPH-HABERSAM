@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Twenty — Christoph Habersam</title>
-  <meta name="description" content="Twenty — a colour still life by Christoph Habersam. Signed, numbered fine art print in four formats.">
+  <meta name="description" content="Twenty — a photograph by Christoph Habersam (Colour · Still life). Signed, numbered fine art print in four formats.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;800&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@
   </div>
 
   <!-- ============ PHOTO DETAIL ============ -->
-  <main class="pd" id="top">
+  <main class="pd" id="top" data-price="320">
     <section class="pd-hero">
       <div class="pd-hero__media">
         <div class="pd-frame" style="--ratio: 0.932">
@@ -164,7 +164,7 @@
     </section>
 
     <section class="pd-next">
-      <a class="pd-next__link" href="index.html#work-2" data-transition="curtain" data-cursor-focus=".pd-next__name">
+      <a class="pd-next__link" href="photo-02.html" data-transition="curtain" data-cursor-focus=".pd-next__name">
         <span class="pd-kicker" data-i18n="pd.next">Next photograph</span>
         <span class="pd-next__row">
           <span class="pd-next__title"><span class="pd-next__num">02</span><span class="pd-next__name">Bite</span></span>
@@ -207,6 +207,11 @@
   </footer>
 
   <script src="assets/js/i18n.js"></script>
+  <script>
+    /* page texts */
+    Object.assign(CH_I18N.en, {"pd.lead": "A crumpled twenty-euro note, half swallowed by a dune. In the hard afternoon light it is the only thing in the frame that does not belong to the desert.", "pd.story1": "Money only means something where someone agrees on its value. Out here, between the ridges of sand, the note is just paper and colour — a small, bright piece of litter that the wind will cover by evening.", "pd.story2": "The photograph belongs to an ongoing series about found objects: things people leave behind, photographed exactly where they were found, without staging, in hard natural light.", "pd.category.v": "Colour · Still life", "pd.series.v": "Found objects", "pd.crop1": "The note", "pd.crop2": "The shadow", "pd.crop3": "The horizon"});
+    Object.assign(CH_I18N.de, {"pd.lead": "Ein zerknitterter Zwanzig-Euro-Schein, halb von einer Düne verschluckt. Im harten Nachmittagslicht ist er das Einzige im Bild, das nicht zur Wüste gehört.", "pd.story1": "Geld bedeutet nur dort etwas, wo sich jemand auf seinen Wert einigt. Hier draußen, zwischen den Sandkämmen, ist der Schein nur Papier und Farbe – ein kleines, leuchtendes Stück Müll, das der Wind bis zum Abend zudecken wird.", "pd.story2": "Das Foto gehört zu einer fortlaufenden Serie über Fundstücke: Dinge, die Menschen zurücklassen, fotografiert genau dort, wo sie gefunden wurden – ohne Inszenierung, in hartem natürlichem Licht.", "pd.category.v": "Farbe · Stillleben", "pd.series.v": "Fundstücke", "pd.crop1": "Der Schein", "pd.crop2": "Der Schatten", "pd.crop3": "Der Horizont"});
+  </script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/photo.js"></script>
 </body>

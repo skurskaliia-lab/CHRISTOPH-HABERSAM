@@ -63,6 +63,11 @@
       body.classList.remove('is-loading');
       requestAnimationFrame(() => requestAnimationFrame(() => {
         body.classList.add('is-ready');
+        if (arrival === 'curtain') {                // came from another photo page: lift the curtain
+          body.classList.add('curtain-out');
+          html.classList.remove('arrive-curtain');
+          setTimeout(() => body.classList.remove('curtain-out'), 900);
+        }
         if (onReady) onReady();
       }));
       return;

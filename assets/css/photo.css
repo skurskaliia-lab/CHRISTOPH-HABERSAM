@@ -19,7 +19,8 @@
 .pd-frame {
   position: relative; overflow: hidden;
   aspect-ratio: var(--ratio);
-  height: 100%; max-width: 100%;
+  /* fits the column for portrait and landscape photos alike */
+  width: min(100%, calc((100vh - 108px) * var(--ratio))); height: auto;
   background: #ececec;
   clip-path: inset(100% 0 0 0);
   transition: clip-path 1.4s var(--ease) .15s;

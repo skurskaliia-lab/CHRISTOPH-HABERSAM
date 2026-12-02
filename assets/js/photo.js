@@ -3,7 +3,7 @@
   const { reduced, euro, FORMATS, startLoader } = window.CH;
   const body = document.body;
   const TITLE = document.querySelector('.pd-title').textContent.trim();
-  const BASE = 320; // price of the smallest format, EUR
+  const BASE = Number(document.querySelector('.pd').dataset.price) || 320; // price of the smallest format, EUR
 
   /* ---------- Print formats ---------- */
   const fs = document.querySelector('.pd-formats');
