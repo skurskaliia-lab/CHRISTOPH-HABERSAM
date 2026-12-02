@@ -177,7 +177,12 @@
       return focus || t;
     };
     addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; tc.classList.add('is-on'); }, { passive: true });
-    document.addEventListener('mouseover', (e) => { target = pick(e.target); });
+    document.addEventListener('mouseover', (e) => {
+      // elements marked data-cursor="native" (e.g. the draggable dial) hide the target cursor and show the system hand
+      const native = e.target.closest && e.target.closest('[data-cursor="native"]');
+      tc.classList.toggle('is-native', !!native);
+      target = native ? null : pick(e.target);
+    });
     document.addEventListener('mouseleave', () => tc.classList.remove('is-on'));
     addEventListener('scroll', () => { target = pick(document.elementFromPoint(x, y)); }, { passive: true });
     addEventListener('mousedown', () => tc.classList.add('is-down'));

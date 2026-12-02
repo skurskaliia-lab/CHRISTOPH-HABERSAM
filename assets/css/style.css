@@ -161,6 +161,9 @@ body.menu-open .about__col:nth-child(3) { transition-delay: .76s; }
 
 /* ---------------- Target cursor ---------------- */
 .has-tc, .has-tc * { cursor: none !important; }
+.has-tc [data-cursor="native"], .has-tc [data-cursor="native"] * { cursor: grab !important; }
+.has-tc .dial.is-dragging [data-cursor="native"], .has-tc .dial.is-dragging [data-cursor="native"] * { cursor: grabbing !important; }
+.tc.is-native { opacity: 0 !important; transition: opacity .15s; }
 .tc {
   position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 9999;
   pointer-events: none; mix-blend-mode: difference;

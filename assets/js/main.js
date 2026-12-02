@@ -370,7 +370,14 @@
   // Any deliberate push (one wheel notch, a short swipe) moves to the next photo.
   let anchor = 0;                                  // block we were resting on
   // only a fresh gesture (not trackpad inertia) may interrupt a running snap
-  const interrupt = () => { if (animating && performance.now() - snapStart > 450) { cancelAnimationFrame(anim); animating = false; } };
+  // A wheel/touch during a snap hands control straight back to the user (so fast scrolling is never pulled back).
+  // Only tiny inertia ticks in the first moments of a snap are ignored.
+  const interrupt = (e) => {
+    if (!animating) return;
+    const small = e && e.type === 'wheel' && Math.abs(e.deltaY) < 12;
+    if (small && performance.now() - snapStart < 250) return;
+    cancelAnimationFrame(anim); animating = false;
+  };
   window.addEventListener('wheel', interrupt, { passive: true });
   window.addEventListener('touchstart', interrupt, { passive: true });
 
@@ -394,10 +401,10 @@
       const delta = window.scrollY - sectionTop(list[anchor] || list[0]);
       let to = nearestIndex();
       if (to === anchor && Math.abs(delta) > 50) to = anchor + Math.sign(delta);
-      // one photo per gesture; inertia right after a snap just returns to the same photo
-      to = Math.max(anchor - 1, Math.min(anchor + 1, to));
-      if (performance.now() - snapEnd < 350) to = anchor;
+      // a small inertia tail right after a snap just returns to the same photo;
+      // a long, fast scroll lands on whichever photo is nearest — no limit on how many it passes
+      if (performance.now() - snapEnd < 350 && Math.abs(delta) < window.innerHeight * 0.4) to = anchor;
       snapTo(to);
-    }, 90);
+    }, 140);
   }, { passive: true });
 })();
