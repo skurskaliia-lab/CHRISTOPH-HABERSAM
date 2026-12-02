@@ -630,3 +630,8 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
 /* toggle and About sit as one group */
 .lang { margin-right: 10px; }
 @media (max-width: 560px) { .lang { margin-right: 4px; } }
+
+/* phones: loader name centred on the screen */
+@media (max-width: 860px) {
+  .loader__stage { left: 0; right: 0; top: 50%; transform: translateY(-50%); align-items: center; }
+}
