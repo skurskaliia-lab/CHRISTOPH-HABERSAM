@@ -20,9 +20,10 @@
   });
 
   /* ---------- Loader: the name starts big inside the dark loader, then flies into the navbar ---------- */
-  const flyPairs = [
+  const loaderEl = document.querySelector('.loader');           // only the home page has a loader
+  const flyPairs = loaderEl ? [
     [document.querySelector('.nav__brand'), document.querySelector('.loader__ph--brand')],
-  ];
+  ] : [];
   let leaving = false;
   function placeInLoader() {
     if (leaving) return;
@@ -41,6 +42,15 @@
 
   /** Run the loader until `imgs` are loaded (and a minimum time has passed), then call onReady. */
   function startLoader(imgs, onReady) {
+    if (!loaderEl) {
+      // no loader on this page: just play the page's own entrance animations
+      body.classList.remove('is-loading');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        body.classList.add('is-ready');
+        if (onReady) onReady();
+      }));
+      return;
+    }
     const countEl = document.querySelector('.js-count');
     const barEl = document.querySelector('.js-bar');
     let loaded = 0;
@@ -88,7 +98,7 @@
 
   /* ---------- Page transition: dark panel closes over the page before navigating ---------- */
   function go(href) {
-    if (reduced) { location.href = href; return; }
+    if (reduced || !loaderEl) { location.href = href; return; }
     body.classList.add('is-exiting');
     setTimeout(() => { location.href = href; }, 750);
   }
