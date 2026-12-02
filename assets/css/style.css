@@ -99,7 +99,7 @@ body.is-flipping > *:not(.flip-clone):not(.tc) { opacity: 0; transition: opacity
 /* ---------------- Navbar ---------------- */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 110;
-  display: flex; align-items: baseline; gap: 26px;
+  display: flex; align-items: center; gap: 26px;
   padding: 30px 32px 0 calc(var(--stripe) + 30px);
   color: var(--ink); pointer-events: none;
   transition: color .4s ease .75s, background-color .4s ease .8s;
@@ -573,3 +573,8 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
 .album__thumb, .flip-clone { border-radius: var(--r); }
 .about__btn { border-radius: var(--r); }
 .about__cols { border-top-left-radius: 0; }
+
+/* About button keeps one width in every language (EN "About/Close", DE "Über mich/Schließen"),
+   so the language toggle next to it never shifts; text is right-aligned towards the + */
+.nav__about-text { min-width: 5.4em; text-align: right; }
+.lang { align-self: center; }
