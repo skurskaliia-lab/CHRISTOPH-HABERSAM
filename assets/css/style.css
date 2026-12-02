@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .loader__bottom {
   position: absolute; bottom: clamp(24px, 4vw, 56px);
   left: calc(var(--stripe) + clamp(20px, 4vw, 56px)); right: clamp(20px, 4vw, 56px);
-  display: flex; justify-content: space-between; align-items: flex-end;
+  display: flex; justify-content: flex-end; align-items: flex-end;
   color: rgba(255,255,255,.5); font-size: 15px;
   transition: opacity .5s ease, transform .8s var(--ease);
 }
