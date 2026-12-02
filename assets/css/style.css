@@ -639,3 +639,7 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
 /* never allow sideways scrolling on phones (iOS ignores overflow on body alone) */
 body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* no rubber-band / overscroll past the top or the bottom of the page (desktop and phones) */
+html, body { overscroll-behavior: none; }
+.menu__panel { overscroll-behavior: contain; }
