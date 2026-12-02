@@ -18,7 +18,7 @@
       <div class="work__meta"><span>No. ${pad(i + 1)}</span><span>${place || ''}</span><span>${year || ''}</span></div>
       ${page ? `<a class="work__frame" href="${page}" data-transition aria-label="${title} — view photograph">` : '<div class="work__frame">'}
         <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" decoding="async">
-        ${page ? '<span class="work__view">View photograph <i>→</i></span>' : ''}
+        ${page ? '<span class="work__view">View photograph</span>' : ''}
       ${page ? '</a>' : '</div>'}
       <div class="work__head">
         <h2 class="work__title">${title}</h2>

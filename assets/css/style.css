@@ -329,9 +329,7 @@ a.work__frame { display: block; }
   opacity: 0; transform: translateY(10px);
   transition: opacity .4s ease, transform .6s var(--ease-out);
 }
-.work__view i { font-style: normal; transition: transform .5s var(--ease); }
 a.work__frame:hover .work__view { opacity: 1; transform: none; }
-a.work__frame:hover .work__view i { transform: translateX(4px); }
 .work__img {
   position: absolute; left: 0; top: -6%;
   width: 100%; height: 112%; object-fit: cover;
