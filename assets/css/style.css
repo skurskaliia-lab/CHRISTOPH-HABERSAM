@@ -528,7 +528,10 @@ a.work__frame { display: block; }
   .album { display: none; }
   :root { --chrome: 300px; }
   .works { margin-left: 16px; }
-  .work { padding: 64px 0 16px; }
+  /* phones: free scrolling, blocks follow each other with one even gap */
+  .works { display: flex; flex-direction: column; gap: 64px; padding: 92px 0 72px; }
+  .work { min-height: 0; padding: 0; display: block; }
+  .work__inner { width: 100%; }
   .work__title, .work__price { font-size: 20px; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 32px; }
 }

@@ -395,8 +395,9 @@
   });
 
   let settleT = 0;
+  const magnetOn = window.matchMedia('(min-width: 861px)');   // phones/tablets scroll freely
   window.addEventListener('scroll', () => {
-    if (animating || blocked()) return;
+    if (animating || blocked() || !magnetOn.matches) return;
     clearTimeout(settleT);
     settleT = setTimeout(() => {
       if (animating) return;
