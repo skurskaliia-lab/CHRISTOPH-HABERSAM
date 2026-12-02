@@ -2,18 +2,6 @@
    Single photograph page (builds on style.css)
    ========================================================= */
 
-/* back link in the navbar */
-.nav__back {
-  margin-left: auto; margin-right: 34px;
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 500; line-height: 1.2;
-  opacity: 0; transform: translateY(-10px);
-  transition: opacity .6s ease, transform .8s var(--ease-out);
-}
-.nav__back i { font-style: normal; transition: transform .5s var(--ease); }
-.nav__back:hover i { transform: translateX(-4px); }
-body.is-ready .nav__back { opacity: 1; transform: none; transition-delay: .45s; }
-.page-photo .nav__about { margin-left: 0; }
 
 /* ---------------- Hero: sticky photograph + info column ---------------- */
 .pd { position: relative; z-index: 2; }
@@ -141,14 +129,7 @@ body.is-ready .pd-in { opacity: 1; transform: none; transition-delay: calc(.3s +
   .pd-crop:nth-child(2) { margin-top: 0; }
   .pd-crop:nth-child(3) { display: none; }
 }
-@media (max-width: 860px) {
-  .nav { grid-template-columns: 1fr auto auto; }
-  .nav__back { grid-column: 2; grid-row: 1; margin: 0 18px 0 0; }
-  .page-photo .nav__about { grid-column: 3; }
-}
 @media (max-width: 560px) {
-  .nav__back { font-size: 0; gap: 0; }
-  .nav__back i { font-size: 18px; }
   .pd-details__grid { grid-template-columns: 1fr; }
   .pd-crop:nth-child(3) { display: block; }
 }
