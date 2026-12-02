@@ -159,3 +159,12 @@ body.is-ready .pd-frame { clip-path: inset(0 0 0 0 round var(--r)); }
 /* print formats always fit the info column */
 .pd-buy { container-type: inline-size; }
 .pd .fmt { min-width: 0; }
+
+/* phones: next-photo title and preview always fit on one screen width */
+@media (max-width: 860px) {
+  .pd-next__row { gap: 16px; align-items: flex-end; }
+  .pd-next__title { min-width: 0; font-size: clamp(34px, 10.5vw, 72px); gap: 10px; overflow-wrap: break-word; }
+  .pd-next__num { flex: none; white-space: nowrap; font-size: 13px; padding-top: .3em; }
+  .pd-next__img { width: 30vw; }
+}
+.pd { overflow-x: clip; }
