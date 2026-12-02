@@ -305,11 +305,9 @@
       const img = w.querySelector('.work__img');
       if (reduced) { img.style.transform = 'scale(1.04)'; return; }
       const isA = k === active;
-      const ty = p * -6;                       // % scroll parallax
-      const tx = isA ? mx * -3 : 0;            // % pointer parallax on active image
-      const tyM = isA ? my * -3 : 0;
-      const s = isA ? 1.06 : 1.1;
-      img.style.transform = `translate3d(${tx}%, ${ty + tyM}%, 0) scale(${s})`;
+      // vertical-only scroll parallax (image is 130% of the frame: ±11% of travel)
+      const ty = Math.max(-11, Math.min(11, p * -14));
+      img.style.transform = `translate3d(0, ${ty.toFixed(2)}%, 0)`;
     });
 
     // hide the side columns once the footer arrives

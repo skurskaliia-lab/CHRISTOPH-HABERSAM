@@ -83,7 +83,7 @@ html.arrive-curtain .loader { display: none; }
 
 /* gallery → photo: everything but the clicked photo fades away, the photo flies on (see .flip-clone) */
 .flip-clone { position: fixed; z-index: 160; overflow: hidden; pointer-events: none; background: #ececec; }
-.flip-clone img { position: absolute; left: 0; top: -5%; width: 100%; height: 110%; object-fit: cover; display: block; }
+.flip-clone img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; display: block; }
 body.is-flipping > *:not(.flip-clone):not(.tc) { opacity: 0; transition: opacity .35s ease; }
 
 /* split text (letter reveal) */
@@ -422,10 +422,10 @@ body.is-ready .dial { opacity: 1; }
 .work.is-in .work__frame { clip-path: inset(0 0 0 0); }
 a.work__frame { display: block; }
 .work__img {
-  position: absolute; left: 0; top: -6%;
-  width: 100%; height: 112%; object-fit: cover;
+  position: absolute; left: 0; top: -15%;
+  width: 100%; height: 130%; object-fit: cover;
   will-change: transform;
-  transform: translate3d(0,0,0) scale(1.2);
+  transform: translate3d(0,0,0) scale(1.12);
   transition: transform 1.6s var(--ease-out);
 }
 .work.is-settled .work__img { transition: none; }

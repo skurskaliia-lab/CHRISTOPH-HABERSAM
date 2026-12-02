@@ -227,7 +227,7 @@
         cx += (px - cx) * 0.06; cy += (py - cy) * 0.06;
         const r = img.parentElement.getBoundingClientRect();
         const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;   // scroll position of the portrait
-        img.style.transform = `translate3d(${(cx * -4).toFixed(2)}%, ${(p * -10 + cy * -4).toFixed(2)}%, 0) scale(1.14)`;
+        img.style.transform = `translate3d(0, ${Math.max(-10, Math.min(10, p * -18)).toFixed(2)}%, 0) scale(1.24)`;
       }
       requestAnimationFrame(loop);
     })();

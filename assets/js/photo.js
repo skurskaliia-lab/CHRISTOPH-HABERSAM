@@ -81,12 +81,16 @@
       if (heroFrame.classList.contains('is-landed') || !document.documentElement.classList.contains('arrive-flip')) heroK += (1 - heroK) * 0.04;
       const r = heroFrame.getBoundingClientRect();
       const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      hero.style.transform = `translate3d(${tx * -2.5 * heroK}%, ${(p * -8 + ty * -2.5) * heroK}%, 0) scale(${1 + 0.08 * heroK})`;
+      // vertical-only parallax driven by how far the visitor has scrolled through the hero section
+      const sec = heroFrame.closest('.pd-hero');
+      const span = Math.max(1, sec.offsetHeight - innerHeight * 0.5);
+      const prog = Math.max(0, Math.min(1, window.scrollY / span));
+      hero.style.transform = `translate3d(0, ${((prog - 0.5) * -18 * heroK).toFixed(2)}%, 0)`;
       crops.forEach((c) => {
         const cr = c.getBoundingClientRect();
         if (cr.bottom < 0 || cr.top > innerHeight) return;
         const cp = (cr.top + cr.height / 2 - innerHeight / 2) / innerHeight;
-        c.querySelector('img').style.translate = `0 ${cp * -10}%`;
+        c.querySelector('img').style.translate = `0 ${(cp * -18).toFixed(2)}%`;
       });
     }
     requestAnimationFrame(frame);
