@@ -460,3 +460,8 @@ a.work__frame { display: block; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 860px) { .intro { display: none; } }
 @supports (height: 100svh) { :root { --vh: 100svh; } }
+
+/* centred footer */
+.footer__top, .footer__name { text-align: center; }
+.footer__top { max-width: 1200px; margin: 0 auto; }
+.footer p { margin-left: auto; margin-right: auto; }
