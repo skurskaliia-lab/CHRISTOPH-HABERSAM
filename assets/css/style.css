@@ -577,7 +577,9 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
 
 /* About button keeps one width in every language (EN "About/Close", DE "Über mich/Schließen"),
    so the language toggle next to it never shifts; text is right-aligned towards the + */
-.nav__about-text { min-width: 5.4em; text-align: right; }
+.nav__about { min-width: calc(5.4em + 21px); justify-content: flex-end; }
+.nav__about-inner { display: inline-flex; align-items: center; gap: 10px; }
+.nav__about-text { text-align: right; }
 .lang { align-self: center; }
 
 /* no accent line under the photographs */
@@ -616,5 +618,9 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
   .lang__label { font-size: 13px; }
   .lang__label--en { right: 8px; } .lang__label--de { left: 8px; }
   .nav__about { font-size: 14px; }
-  .nav__about-text { min-width: 4.6em; }
+  .nav__about { min-width: calc(4.8em + 19px); }
+  .nav__about-inner { gap: 8px; }
 }
+
+/* About portrait: gentle parallax (scroll + pointer), see common.js */
+.about__portrait img { transform: scale(1.14); will-change: transform; }

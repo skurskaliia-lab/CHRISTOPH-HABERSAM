@@ -188,6 +188,24 @@
   applyLang();
   if (yearEl) document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- About portrait parallax ---------- */
+  (function aboutParallax() {
+    const panelEl = document.querySelector('.menu__panel');
+    const img = document.querySelector('.about__portrait img');
+    if (!panelEl || !img || reduced) return;
+    let px = 0, py = 0, cx = 0, cy = 0;
+    panelEl.addEventListener('mousemove', (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; });
+    (function loop() {
+      if (body.classList.contains('menu-open')) {
+        cx += (px - cx) * 0.06; cy += (py - cy) * 0.06;
+        const r = img.parentElement.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;   // scroll position of the portrait
+        img.style.transform = `translate3d(${(cx * -4).toFixed(2)}%, ${(p * -10 + cy * -4).toFixed(2)}%, 0) scale(1.14)`;
+      }
+      requestAnimationFrame(loop);
+    })();
+  })();
+
   /* ---------- Target cursor (corners lock onto hovered elements) ---------- */
   (function targetCursor() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
