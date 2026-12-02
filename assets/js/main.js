@@ -264,6 +264,7 @@
   let step = 0;
   let current = 0;   // smoothed fractional index for the strip
   let active = -1;
+  let focusY = null;
   let mouseX = 0, mouseY = 0, mx = 0, my = 0;
 
   function measure() {
@@ -366,6 +367,16 @@
     track.style.transform = `translate3d(0, ${-current * step}px, 0)`;
     setActive(Math.round(target));
     updateDial();
+
+    // keep dial needle, photo centre and active thumbnail on one horizontal line
+    const aw = works[Math.round(target)];
+    if (aw) {
+      const fr = aw.querySelector('.work__frame').getBoundingClientRect();
+      const br = aw.getBoundingClientRect();
+      const goalY = vh / 2 + (fr.top + fr.height / 2) - (br.top + br.height / 2);
+      focusY = focusY === null ? goalY : focusY + (goalY - focusY) * 0.15;
+      document.documentElement.style.setProperty('--focus-y', `${focusY.toFixed(1)}px`);
+    }
 
     mx += (mouseX - mx) * 0.06;
     my += (mouseY - my) * 0.06;

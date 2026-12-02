@@ -192,7 +192,7 @@ body.is-ready .intro .reveal:nth-child(4) { transition-delay: .85s; }
 /* ---------------- Album strip (right) ---------------- */
 .album {
   position: fixed; z-index: 5;
-  top: 110px; bottom: 24px; right: clamp(40px, 6vw, 120px);
+  top: 84px; bottom: 16px; right: clamp(40px, 6vw, 120px);
   width: calc(var(--thumb-w) + 26px);
   opacity: 0; transform: translateX(30px);
   transition: opacity .9s ease .7s, transform 1.2s var(--ease-out) .7s;
@@ -205,7 +205,7 @@ body.is-ready .album { opacity: 1; transform: none; }
           mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
 }
 .album__track {
-  position: absolute; left: 13px; top: 50%;
+  position: absolute; left: 13px; top: calc(var(--focus-y, 50vh) - 84px);
   margin-top: calc(var(--thumb-h) / -2);
   display: flex; flex-direction: column; gap: var(--thumb-gap);
   will-change: transform;
@@ -213,24 +213,18 @@ body.is-ready .album { opacity: 1; transform: none; }
 .album__thumb {
   display: block; width: var(--thumb-w); height: var(--thumb-h);
   overflow: hidden; background: var(--line);
-  transition: transform .6s var(--ease-out), filter .6s;
-  filter: grayscale(1) contrast(1.05);
+  transition: transform .6s var(--ease-out), opacity .6s;
+  opacity: .5;
 }
 .album__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
 .album__thumb:hover img { transform: scale(1.08); }
-.album__thumb.is-active { filter: none; }
-.album__frame {
-  position: absolute; left: 0; top: 50%;
-  width: calc(var(--thumb-w) + 26px); height: calc(var(--thumb-h) + 26px);
-  transform: translateY(-50%);
-  border: 1.5px solid var(--ink); border-radius: 6px;
-  pointer-events: none;
-}
+.album__thumb.is-active { opacity: 1; }
+.album__thumb:hover { opacity: .8; }
 
 /* ---------------- Camera dial (focus-scale index) ---------------- */
 .dial {
   --tick-gap: 14px;
-  position: fixed; z-index: 6; top: 50%;
+  position: fixed; z-index: 6; top: var(--focus-y, 50%);
   left: 30px;
   width: 170px; transform: translateY(-50%);
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
