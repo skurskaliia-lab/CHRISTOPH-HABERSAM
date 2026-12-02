@@ -24,21 +24,49 @@
   priceEl.textContent = euro(BASE);
   order.href = mail(FORMATS[0]);
 
-  /* ---------- Loader → reveal ---------- */
+  /* ---------- Entrance ---------- */
   const hero = document.querySelector('.js-hero');
-  startLoader([hero], () => {
+  const heroFrame = document.querySelector('.pd-frame');
+  let heroK = 0;                                   // parallax strength, eases in after the entrance
+  const reveal = () => startLoader([hero], () => {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     }), { rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.pd-sv, .pd-next, .footer').forEach((el) => io.observe(el));
   });
 
+  // Arriving from the gallery: the clicked photo grows from where it was into its place here
+  let flip = null;
+  try { flip = JSON.parse(window.CH.store.get('ch-flip') || 'null'); } catch (e) { flip = null; }
+  window.CH.store.del('ch-flip');
+  if (flip && document.documentElement.classList.contains('arrive-flip') && !reduced) {
+    window.scrollTo(0, 0);
+    const clone = document.createElement('div');
+    clone.className = 'flip-clone';
+    Object.assign(clone.style, { left: `${flip.x}px`, top: `${flip.y}px`, width: `${flip.w}px`, height: `${flip.h}px` });
+    clone.innerHTML = `<img src="${flip.src}" alt="">`;
+    body.appendChild(clone);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const t = heroFrame.getBoundingClientRect();
+      const ease = 'cubic-bezier(.77,0,.175,1)';
+      clone.style.transition = ['left', 'top', 'width', 'height'].map((p) => `${p} 1s ${ease}`).join(', ');
+      Object.assign(clone.style, { left: `${t.left}px`, top: `${t.top}px`, width: `${t.width}px`, height: `${t.height}px` });
+      reveal();                                    // text and the rest of the page come in meanwhile
+      setTimeout(() => {
+        heroFrame.classList.add('is-landed');
+        requestAnimationFrame(() => { clone.remove(); document.documentElement.classList.remove('arrive-flip'); });
+      }, 1020);
+    }));
+  } else {
+    document.documentElement.classList.remove('arrive-flip');
+    reveal();
+  }
+
   document.querySelector('.js-top').addEventListener('click', (e) => {
     e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
 
   /* ---------- Parallax: hero (scroll + pointer) and detail crops ---------- */
-  const heroFrame = document.querySelector('.pd-frame');
   const crops = [...document.querySelectorAll('.pd-crop')];
   let mx = 0, my = 0, tx = 0, ty = 0;
   window.addEventListener('mousemove', (e) => {
@@ -50,9 +78,10 @@
     if (!reduced) {
       tx += (mx - tx) * 0.06;
       ty += (my - ty) * 0.06;
+      if (heroFrame.classList.contains('is-landed') || !document.documentElement.classList.contains('arrive-flip')) heroK += (1 - heroK) * 0.04;
       const r = heroFrame.getBoundingClientRect();
       const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      hero.style.transform = `translate3d(${tx * -2.5}%, ${p * -8 + ty * -2.5}%, 0) scale(1.08)`;
+      hero.style.transform = `translate3d(${tx * -2.5 * heroK}%, ${(p * -8 + ty * -2.5) * heroK}%, 0) scale(${1 + 0.08 * heroK})`;
       crops.forEach((c) => {
         const cr = c.getBoundingClientRect();
         if (cr.bottom < 0 || cr.top > innerHeight) return;

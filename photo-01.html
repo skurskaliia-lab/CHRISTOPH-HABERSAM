@@ -10,13 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/photo.css">
+  <script>
+    /* page-transition flags set by the previous page (see common.js) — applied before first paint */
+    try {
+      var t = sessionStorage.getItem('ch-arrive');
+      if (t) document.documentElement.classList.add('arrive-' + t);
+    } catch (e) {}
+  </script>
 </head>
 <body class="page-photo">
 
 
+  <div class="curtain" aria-hidden="true"></div>
+
   <!-- ============ NAVBAR ============ -->
   <header class="nav">
-    <a class="nav__brand nav__fly" href="index.html" data-transition><span class="split">Christoph Habersam</span></a>
+    <a class="nav__brand nav__fly" href="index.html" data-transition="curtain"><span class="split">Christoph Habersam</span></a>
     <button class="nav__about" type="button" aria-expanded="false" aria-controls="about-panel">
       <span class="nav__about-text"><span>About</span><span>Close</span></span>
       <i class="nav__plus" aria-hidden="true"></i>
@@ -120,7 +129,7 @@
     </section>
 
     <section class="pd-next">
-      <a class="pd-next__link" href="index.html#work-2" data-transition data-cursor-focus=".pd-next__name">
+      <a class="pd-next__link" href="index.html#work-2" data-transition="curtain" data-cursor-focus=".pd-next__name">
         <span class="pd-kicker">Next photograph</span>
         <span class="pd-next__row">
           <span class="pd-next__title"><span class="pd-next__num">02</span><span class="pd-next__name">Bite</span></span>

@@ -70,9 +70,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 body.is-leaving .loader__bottom, body.is-ready .loader__bottom { opacity: 0; transform: translateY(30px); }
 body.is-leaving .loader__bar, body.is-ready .loader__bar { opacity: 0; }
 body.is-ready .loader { clip-path: inset(0 0 100% 0); pointer-events: none; }
-/* leaving the page: the dark panel drops back down over it */
-body.is-exiting .loader { clip-path: inset(0 0 0 0); pointer-events: auto; transition: clip-path .75s var(--ease); }
-body.is-exiting .nav { color: #fff; transition: color .3s ease .3s; }
+/* ---------------- Page transitions ---------------- */
+/* curtain: dark panel used when going back to the gallery (rises bottom → top, no loader) */
+.curtain {
+  position: fixed; inset: 0; z-index: 140; background: var(--dark); pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+}
+body.curtain-in .curtain { clip-path: inset(0 0 0 0); transition: clip-path .6s var(--ease); pointer-events: auto; }
+html.arrive-curtain .curtain { clip-path: inset(0 0 0 0); }
+body.curtain-out .curtain { clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease); }
+html.arrive-curtain .loader { display: none; }
+
+/* gallery → photo: everything but the clicked photo fades away, the photo flies on (see .flip-clone) */
+.flip-clone { position: fixed; z-index: 160; overflow: hidden; pointer-events: none; background: #ececec; }
+.flip-clone img { position: absolute; left: 0; top: -5%; width: 100%; height: 110%; object-fit: cover; display: block; }
+body.is-flipping > *:not(.flip-clone):not(.tc) { opacity: 0; transition: opacity .35s ease; }
 
 /* split text (letter reveal) */
 .split { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
@@ -324,14 +336,6 @@ body.is-ready .dial { opacity: 1; }
 }
 .work.is-in .work__frame { clip-path: inset(0 0 0 0); }
 a.work__frame { display: block; }
-.work__view {
-  position: absolute; left: 16px; bottom: 18px; z-index: 2;
-  display: inline-flex; gap: 8px; align-items: center;
-  padding: 9px 14px; background: var(--bg); color: var(--ink); font-size: 14px; font-weight: 500;
-  opacity: 0; transform: translateY(10px);
-  transition: opacity .4s ease, transform .6s var(--ease-out);
-}
-a.work__frame:hover .work__view { opacity: 1; transform: none; }
 .work__img {
   position: absolute; left: 0; top: -6%;
   width: 100%; height: 112%; object-fit: cover;

@@ -9,6 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* page-transition flags set by the previous page (see common.js) — applied before first paint */
+    try {
+      var t = sessionStorage.getItem('ch-arrive');
+      if (t) document.documentElement.classList.add('arrive-' + t);
+    } catch (e) {}
+  </script>
 </head>
 <body class="is-loading">
 
@@ -23,6 +30,8 @@
     <div class="loader__bar"><span class="js-bar"></span></div>
   </div>
 
+
+  <div class="curtain" aria-hidden="true"></div>
 
   <!-- ============ NAVBAR ============ -->
   <header class="nav">

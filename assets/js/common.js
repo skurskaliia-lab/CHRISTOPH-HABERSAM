@@ -42,6 +42,22 @@
 
   /** Run the loader until `imgs` are loaded (and a minimum time has passed), then call onReady. */
   function startLoader(imgs, onReady) {
+    if (loaderEl && arrival === 'curtain') {
+      // came back from a photo page: no loader, the curtain simply lifts (faster than the first visit)
+      leaving = true;
+      flyPairs.forEach(([el]) => { el.style.transition = 'none'; el.style.transform = 'none'; });
+      body.classList.remove('is-loading');
+      body.classList.add('is-ready');
+      if (location.hash === '') window.scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        body.classList.add('curtain-out');
+        html.classList.remove('arrive-curtain');
+        flyPairs.forEach(([el]) => { el.style.transition = ''; el.style.transform = ''; });
+        if (onReady) onReady();
+      }));
+      setTimeout(() => body.classList.remove('curtain-out'), 900);
+      return;
+    }
     if (!loaderEl) {
       // no loader on this page: just play the page's own entrance animations
       body.classList.remove('is-loading');
@@ -96,20 +112,35 @@
     }
   }
 
-  /* ---------- Page transition: dark panel closes over the page before navigating ---------- */
-  function go(href) {
-    if (reduced || !loaderEl) { location.href = href; return; }
-    body.classList.add('is-exiting');
-    setTimeout(() => { location.href = href; }, 750);
+  /* ---------- Page transitions ---------- */
+  const store = {
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    del(k) { try { sessionStorage.removeItem(k); } catch (e) {} },
+  };
+  const html = document.documentElement;
+  const arrival = store.get('ch-arrive');          // read once; the flag is single-use
+  store.del('ch-arrive');
+
+  // back to the gallery: a dark curtain rises from the bottom, then the next page lifts it away
+  function goCurtain(href) {
+    if (reduced) { location.href = href; return; }
+    store.set('ch-arrive', 'curtain');
+    body.classList.add('curtain-in');
+    setTimeout(() => { location.href = href; }, 600);
   }
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-transition]');
+    const a = e.target.closest('a[data-transition="curtain"]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    go(a.getAttribute('href'));
+    goCurtain(a.getAttribute('href'));
   });
   // returning with the back button from bfcache: make sure the page is visible again
-  window.addEventListener('pageshow', (e) => { if (e.persisted) body.classList.remove('is-exiting'); });
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    body.classList.remove('curtain-in', 'is-flipping');
+    document.querySelectorAll('.flip-clone').forEach((c) => c.remove());
+  });
 
   /* ---------- About overlay ---------- */
   const aboutBtn = document.querySelector('.nav__about');
@@ -159,8 +190,9 @@
         const r = target.getBoundingClientRect();
         // breathing room around the element: generous for text links/buttons, tight for images
         const small = r.height < 80;
-        const px = BW + (small ? 14 : 6);
-        const py = BW + (small ? 10 : 6);
+        const tight = target.matches('label.fmt');   // print formats: frame = chip size, never overlaps neighbours
+        const px = tight ? 0 : BW + (small ? 14 : 6);
+        const py = tight ? 0 : BW + (small ? 10 : 6);
         const goal = [
           [r.left - px, r.top - py],
           [r.right + px - CS, r.top - py],
@@ -194,5 +226,5 @@
     })(last);
   })();
 
-  window.CH = { reduced, pad, euro, FORMATS, startLoader, setMenu, go };
+  window.CH = { reduced, pad, euro, FORMATS, startLoader, setMenu, goCurtain, store, arrival };
 })();

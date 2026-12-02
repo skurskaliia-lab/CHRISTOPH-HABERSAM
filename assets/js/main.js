@@ -16,9 +16,8 @@
 
     w.innerHTML = `<div class="work__inner">
       <div class="work__meta"><span>No. ${pad(i + 1)}</span><span>${place || ''}</span><span>${year || ''}</span></div>
-      ${page ? `<a class="work__frame" href="${page}" data-transition aria-label="${title} — view photograph">` : '<div class="work__frame">'}
+      ${page ? `<a class="work__frame js-to-photo" href="${page}" aria-label="${title} — view photograph">` : '<div class="work__frame">'}
         <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" decoding="async">
-        ${page ? '<span class="work__view">View photograph</span>' : ''}
       ${page ? '</a>' : '</div>'}
       <div class="work__head">
         <h2 class="work__title">${title}</h2>
@@ -85,6 +84,26 @@
   }
   renumber();
 
+
+  /* ---------- Gallery → photo page: the clicked photo flies on, no dark screen ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a.js-to-photo');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    if (reduced) { location.href = href; return; }
+    const r = a.getBoundingClientRect();
+    const src = a.querySelector('img').getAttribute('src');
+    window.CH.store.set('ch-arrive', 'flip');
+    window.CH.store.set('ch-flip', JSON.stringify({ src, x: r.left, y: r.top, w: r.width, h: r.height }));
+    const clone = document.createElement('div');
+    clone.className = 'flip-clone';
+    Object.assign(clone.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    clone.innerHTML = `<img src="${src}" alt="">`;
+    body.appendChild(clone);
+    body.classList.add('is-flipping');
+    setTimeout(() => { location.href = href; }, 380);
+  });
 
   /* ---------- Loader (common.js) → then reveal the works ---------- */
   window.CH.startLoader(works.slice(0, 2).map((w) => w.querySelector('img')), () => {
@@ -344,7 +363,7 @@
       else { animating = false; snapEnd = performance.now(); }
     })(t0);
   }
-  const blocked = () => (dialDrag !== null) || body.classList.contains('is-exiting') || body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
+  const blocked = () => (dialDrag !== null) || body.classList.contains('is-flipping') || body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
   const pageStep = (dir) => snapTo(anchor + dir);
 
   // Soft magnet: native scrolling stays free; when it stops, settle on a block.

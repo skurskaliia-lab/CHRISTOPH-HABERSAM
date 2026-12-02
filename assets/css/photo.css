@@ -138,5 +138,9 @@ body.is-ready .pd-in { opacity: 1; transform: none; transition-delay: calc(.3s +
 .pd .work__formats { opacity: 1; transform: none; }
 .pd-title .mask { padding-bottom: .14em; margin-bottom: -.14em; }
 .page-photo .nav { transition: color .45s ease .6s, background .5s ease; padding-bottom: 18px; }
-body.page-photo.is-ready:not(.menu-open):not(.is-exiting) .nav { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.page-photo.is-ready:not(.menu-open):not(.curtain-in) .nav { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .pd-next__link { margin-top: 0; }
+
+/* arriving from the gallery: the photo flies into place instead of the curtain reveal */
+html.arrive-flip .pd-frame { clip-path: none; transition: none; opacity: 0; }
+html.arrive-flip .pd-frame.is-landed { opacity: 1; }
