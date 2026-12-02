@@ -217,7 +217,7 @@ body.is-ready .album { opacity: 1; transform: none; }
 .album__thumb {
   display: block; width: var(--thumb-w); height: var(--thumb-h);
   overflow: hidden; background: var(--line);
-  transition: transform .6s var(--ease-out), opacity .6s;
+  transition: transform .6s var(--ease-out), opacity .6s, filter .6s ease;
   opacity: .5;
 }
 /* inactive thumbs: dimmed + out of focus; hover = radial focus that follows the pointer */
@@ -228,8 +228,9 @@ body.is-ready .album { opacity: 1; transform: none; }
   transform: scale(1.06);
   transition: transform .8s var(--ease-out), filter .6s ease;
 }
-.album__thumb .thumb__base { filter: blur(4px); }
-.album__thumb.is-active .thumb__base { filter: none; }
+/* the whole frame goes out of focus (soft edges too), not just the picture inside it */
+.album__thumb { filter: blur(5px); }
+.album__thumb.is-active { filter: none; }
 .album__thumb .thumb__focus {
   --focus-r: 0px;
   -webkit-mask-image: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 0, #000 var(--focus-r), transparent calc(var(--focus-r) + 26px));
@@ -239,6 +240,7 @@ body.is-ready .album { opacity: 1; transform: none; }
 .album__thumb.is-active { opacity: 1; }
 .album__thumb:hover { opacity: 1; }
 .album__thumb:hover img { transform: scale(1.12); }
+.album__thumb:hover { filter: none; }
 .album__thumb:hover .thumb__base { filter: blur(4px); }
 .album__thumb:hover .thumb__focus { --focus-r: 34px; }
 
