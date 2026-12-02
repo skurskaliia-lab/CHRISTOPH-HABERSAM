@@ -1,0 +1,236 @@
+/* Christoph Habersam — home page interactions */
+(() => {
+  const body = document.body;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Print formats (size, price factor) ---------- */
+  const FORMATS = [
+    { size: '30×40', factor: 1 },
+    { size: '40×50', factor: 1.45 },
+    { size: '50×70', factor: 2.1 },
+    { size: '70×100', factor: 3.2 },
+  ];
+  const euro = (n) => '€ ' + new Intl.NumberFormat('de-AT').format(Math.round(n / 10) * 10);
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* ---------- Build works + album thumbs from data attributes ---------- */
+  const works = [...document.querySelectorAll('.work')];
+  const track = document.querySelector('.js-track');
+
+  works.forEach((w, i) => {
+    const { title, price, img, meta } = w.dataset;
+    const base = Number(price);
+    const id = `work-${i + 1}`;
+    w.id = id;
+    const [place, year] = (meta || '').split('·').map((s) => s.trim());
+
+    w.innerHTML = `
+      <div class="work__meta"><span>No. ${pad(i + 1)}</span><span>${place || ''}</span><span>${year || ''}</span></div>
+      <div class="work__frame">
+        <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">
+      </div>
+      <div class="work__head">
+        <h2 class="work__title">${title}</h2>
+        <span class="work__price" aria-live="polite"><span>${euro(base)}</span></span>
+      </div>
+      <fieldset class="work__formats">
+        <legend>Print format for ${title}</legend>
+        ${FORMATS.map((f, k) => `
+          <label class="fmt">
+            <input type="radio" name="${id}-fmt" value="${k}" ${k === 0 ? 'checked' : ''}>
+            <span>${f.size}<small>cm</small></span>
+          </label>`).join('')}
+      </fieldset>
+      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}">Order print <i>→</i></a>`;
+
+    const priceEl = w.querySelector('.work__price span');
+    const order = w.querySelector('.work__order');
+    w.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => {
+      const f = FORMATS[inp.value];
+      priceEl.textContent = euro(base * f.factor);
+      priceEl.classList.remove('roll'); void priceEl.offsetWidth; priceEl.classList.add('roll');
+      order.href = `mailto:hello@christophhabersam.com?subject=${encodeURIComponent(`Print order: ${title} — ${f.size} cm`)}`;
+    }));
+
+    const a = document.createElement('a');
+    a.className = 'album__thumb';
+    a.href = '#' + id;
+    a.setAttribute('aria-label', `${pad(i + 1)} ${title}`);
+    a.innerHTML = `<img src="${img}" alt="" loading="lazy" decoding="async">`;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToWork(i);
+    });
+    track.appendChild(a);
+  });
+  const thumbs = [...track.children];
+
+  /* ---------- Loader ---------- */
+  const countEl = document.querySelector('.js-count');
+  const barEl = document.querySelector('.js-bar');
+  const firstImgs = works.slice(0, 2).map((w) => w.querySelector('img'));
+  let loaded = 0;
+  const onImg = () => { loaded++; };
+  firstImgs.forEach((im) => (im.complete ? onImg() : (im.addEventListener('load', onImg), im.addEventListener('error', onImg))));
+
+  const MIN_TIME = reduced ? 200 : 1800;
+  const start = performance.now();
+  let shown = 0;
+  (function tick(now) {
+    const timeP = Math.min(1, (now - start) / MIN_TIME);
+    const loadP = loaded / firstImgs.length;
+    const target = Math.min(timeP, 0.15 + loadP * 0.85) * 100;
+    shown += (target - shown) * 0.12;
+    if (target >= 100 && shown > 99.5) shown = 100;
+    countEl.textContent = Math.floor(shown);
+    barEl.style.transform = `scaleX(${shown / 100})`;
+    if (shown < 100) requestAnimationFrame(tick);
+    else finishLoading();
+  })(start);
+
+  // Safety net: never keep visitors behind the loader for long
+  setTimeout(() => { if (body.classList.contains('is-loading')) { loaded = firstImgs.length; } }, 6000);
+
+  function finishLoading() {
+    body.classList.add('is-leaving');
+    setTimeout(() => {
+      body.classList.remove('is-loading');
+      body.classList.add('is-ready');
+      if (location.hash === '' ) window.scrollTo(0, 0);
+      observeWorks();
+    }, reduced ? 0 : 550);
+  }
+
+  /* ---------- Menu ---------- */
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  const setMenu = (open) => {
+    body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-hidden', String(!open));
+  };
+  menuBtn.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+  menu.querySelector('.menu__bg').addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    setMenu(false);
+    setTimeout(() => target && target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }), 500);
+  }));
+  document.querySelector('.js-top').addEventListener('click', (e) => {
+    e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  document.querySelector('.logo').addEventListener('click', (e) => {
+    e.preventDefault(); setMenu(false); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  document.querySelector('.js-year').textContent = new Date().getFullYear();
+
+  /* ---------- Reveal on enter ---------- */
+  function observeWorks() {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) {
+        const t = en.target;
+        t.classList.add('is-in'); io.unobserve(t);
+        setTimeout(() => t.classList.add('is-settled'), 1600);
+      }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    works.forEach((w) => io.observe(w));
+    io.observe(document.querySelector('.footer'));
+  }
+
+  /* ---------- Scroll-driven: parallax, active work, album strip ---------- */
+  const album = document.querySelector('.album');
+  const indexEl = document.querySelector('.js-index');
+  const footer = document.querySelector('.footer');
+  const intro = document.querySelector('.intro');
+  let centers = [];
+  let step = 0;
+  let current = 0;   // smoothed fractional index for the strip
+  let active = -1;
+  let mouseX = 0, mouseY = 0, mx = 0, my = 0;
+
+  function measure() {
+    centers = works.map((w) => {
+      const r = w.getBoundingClientRect();
+      return r.top + window.scrollY + r.height / 2;
+    });
+    if (thumbs.length > 1) step = thumbs[1].offsetTop - thumbs[0].offsetTop;
+  }
+
+  function fractionalIndex() {
+    const c = window.scrollY + window.innerHeight / 2;
+    if (c <= centers[0]) return 0;
+    for (let i = 0; i < centers.length - 1; i++) {
+      if (c < centers[i + 1]) {
+        // hold on each photo, then glide to the next (snappy album feel)
+        const t = (c - centers[i]) / (centers[i + 1] - centers[i]);
+        const k = Math.min(1, Math.max(0, (t - 0.25) / 0.5));
+        return i + k * k * (3 - 2 * k);
+      }
+    }
+    return centers.length - 1;
+  }
+
+  function scrollToWork(i) {
+    const f = works[i].getBoundingClientRect();
+    const y = window.scrollY + f.top + f.height / 2 - window.innerHeight / 2;
+    window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    works.forEach((w, k) => w.classList.toggle('is-active', k === i));
+    thumbs.forEach((t, k) => t.classList.toggle('is-active', k === i));
+    indexEl.textContent = pad(i + 1);
+    indexEl.classList.remove('roll'); void indexEl.offsetWidth; indexEl.classList.add('roll');
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / window.innerWidth - 0.5;
+    mouseY = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+
+  function frame() {
+    const vh = window.innerHeight;
+    const target = fractionalIndex();
+    current += (target - current) * (reduced ? 1 : 0.1);
+    if (Math.abs(target - current) < 0.0005) current = target;
+    track.style.transform = `translate3d(0, ${-current * step}px, 0)`;
+    setActive(Math.round(target));
+
+    mx += (mouseX - mx) * 0.06;
+    my += (mouseY - my) * 0.06;
+
+    works.forEach((w, k) => {
+      if (!w.classList.contains('is-in')) return;
+      const r = w.querySelector('.work__frame').getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 around centre
+      const img = w.querySelector('.work__img');
+      if (reduced) { img.style.transform = 'scale(1.1)'; return; }
+      const isA = k === active;
+      const ty = p * -14;                      // % scroll parallax
+      const tx = isA ? mx * -3 : 0;            // % pointer parallax on active image
+      const tyM = isA ? my * -3 : 0;
+      const s = isA ? 1.12 : 1.18;
+      img.style.transform = `translate3d(${tx}%, ${ty + tyM}%, 0) scale(${s})`;
+    });
+
+    // hide the side columns once the footer arrives
+    const fTop = footer.getBoundingClientRect().top;
+    const hide = fTop < vh * 0.85;
+    album.classList.toggle('is-hidden', hide);
+    intro.style.opacity = hide && window.innerWidth > 860 ? 0 : '';
+
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('.works'));
+  window.addEventListener('load', measure);
+  measure();
+  current = fractionalIndex();
+  requestAnimationFrame(frame);
+})();

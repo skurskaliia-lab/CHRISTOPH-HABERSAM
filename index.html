@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christoph Habersam — Fine Art Photography</title>
+  <meta name="description" content="Christoph Habersam — landscape and fine art photography. Limited edition prints in four formats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__name">
+        <span class="line"><span>Christoph</span></span>
+        <span class="line"><span>Habersam</span></span>
+      </div>
+      <div class="loader__bottom">
+        <span class="loader__label">Fine art photography</span>
+        <span class="loader__count"><span class="js-count">0</span>%</span>
+      </div>
+      <div class="loader__bar"><span class="js-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ CHROME ============ -->
+  <div class="stripe" aria-hidden="true"></div>
+
+  <a class="logo" href="#top" aria-label="Christoph Habersam — home">
+    <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+      <rect x="2" y="6"  width="40" height="5" />
+      <rect x="2" y="14" width="40" height="5" />
+      <rect x="2" y="22" width="40" height="5" />
+      <rect x="2" y="30" width="40" height="5" />
+      <rect x="2" y="38" width="40" height="3" />
+    </svg>
+  </a>
+
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="menu-btn__text">
+      <span data-label="Menu">Menu</span>
+      <span data-label="Close">Close</span>
+    </span>
+  </button>
+
+  <!-- ============ MENU OVERLAY ============ -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu__bg"></div>
+    <div class="menu__panel">
+      <ul class="menu__list">
+        <li><a href="#work"><span class="menu__num">01</span><span class="menu__txt">Work</span></a></li>
+        <li><a href="#prints"><span class="menu__num">02</span><span class="menu__txt">Prints</span></a></li>
+        <li><a href="#about"><span class="menu__num">03</span><span class="menu__txt">About</span></a></li>
+        <li><a href="#contact"><span class="menu__num">04</span><span class="menu__txt">Contact</span></a></li>
+      </ul>
+      <div class="menu__foot">
+        <a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ INTRO (left, sticky) ============ -->
+  <aside class="intro" id="top">
+    <p class="intro__eyebrow reveal">Edition 2026</p>
+    <h1 class="intro__title reveal">Christoph<br>Habersam</h1>
+    <p class="intro__text reveal">Landscapes from the Alps to the North&nbsp;Sea. Every photograph is available as a signed, numbered fine art print.</p>
+    <div class="intro__index reveal" aria-live="polite">
+      <span class="intro__index-num"><span class="js-index">01</span></span>
+      <span class="intro__index-total">/ 08</span>
+    </div>
+  </aside>
+
+  <!-- ============ ALBUM STRIP (right) ============ -->
+  <div class="album" aria-label="Album">
+    <div class="album__viewport">
+      <div class="album__track js-track"></div>
+      <div class="album__frame" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- ============ WORKS ============ -->
+  <main class="works" id="work">
+    <!-- Prices: data-price = base price for the smallest format (EUR) -->
+    <article class="work" data-title="Alpenglühen" data-price="290" data-img="assets/img/photo-01.jpg" data-meta="Dolomites · 2024">
+    </article>
+    <article class="work" data-title="Red Canyon" data-price="320" data-img="assets/img/photo-02.jpg" data-meta="Utah · 2023">
+    </article>
+    <article class="work" data-title="Still Water" data-price="350" data-img="assets/img/photo-03.jpg" data-meta="Lofoten · 2025">
+    </article>
+    <article class="work" data-title="Night Ridge" data-price="310" data-img="assets/img/photo-04.jpg" data-meta="Hohe Tauern · 2024">
+    </article>
+    <article class="work" data-title="Morning Fog" data-price="280" data-img="assets/img/photo-05.jpg" data-meta="Bavarian Forest · 2022">
+    </article>
+    <article class="work" data-title="Golden Hour" data-price="330" data-img="assets/img/photo-06.jpg" data-meta="Namib · 2023">
+    </article>
+    <article class="work" data-title="Glacier Light" data-price="360" data-img="assets/img/photo-07.jpg" data-meta="Grossglockner · 2025">
+    </article>
+    <article class="work" data-title="Monolith" data-price="300" data-img="assets/img/photo-08.jpg" data-meta="Dachstein · 2021">
+    </article>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__col" id="prints">
+        <h3>Prints</h3>
+        <p>Archival pigment prints on Hahnemühle Photo Rag, signed and numbered. Editions of 25 per format. Shipping worldwide.</p>
+      </div>
+      <div class="footer__col" id="about">
+        <h3>About</h3>
+        <p>Christoph Habersam is an Austrian photographer working with natural light, long exposures and quiet places.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <p><a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a><br>
+           <a href="tel:+430000000000">+43 000 000 0000</a><br>
+           Salzburg, Austria</p>
+      </div>
+      <div class="footer__col">
+        <h3>Follow</h3>
+        <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><br>
+           <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a></p>
+      </div>
+    </div>
+    <div class="footer__name" aria-hidden="true">
+      <span>Christoph Habersam</span>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span class="js-year">2026</span> Christoph Habersam</span>
+      <a href="#top" class="js-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
