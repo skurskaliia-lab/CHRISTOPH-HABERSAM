@@ -31,7 +31,7 @@
             <span>${f.size}<small>cm</small></span>
           </label>`).join('')}
       </fieldset>
-      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}">Order print <i>→</i></a></div>`;
+      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}">Order print <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a></div>`;
 
     const priceEl = w.querySelector('.work__price span');
     const order = w.querySelector('.work__order');
