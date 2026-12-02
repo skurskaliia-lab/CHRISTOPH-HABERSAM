@@ -50,7 +50,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .loader__ph { display: block; width: max-content; white-space: nowrap; line-height: 1.2; visibility: hidden; }
 .loader__ph--brand { font-size: clamp(26px, 6.4vw, 124px); font-weight: 600; text-transform: uppercase; letter-spacing: .01em; }
-.loader__ph--role { font-size: clamp(16px, 2.3vw, 42px); }
 .loader__bottom {
   position: absolute; bottom: clamp(24px, 4vw, 56px);
   left: calc(var(--stripe) + clamp(20px, 4vw, 56px)); right: clamp(20px, 4vw, 56px);
@@ -76,7 +75,6 @@ body.is-ready .loader { clip-path: inset(0 0 100% 0); pointer-events: none; }
   animation: lineUp .9s var(--ease-out) forwards;
   animation-delay: calc(.15s + var(--i) * 28ms);
 }
-.nav__role .split .ch { animation-delay: calc(.6s + var(--i) * 18ms); }
 @keyframes lineUp { to { transform: translateY(0); } }
 
 /* ---------------- Chrome ---------------- */
@@ -93,7 +91,6 @@ body.is-loading .nav { color: #fff; transition: none; }
 body.menu-open .nav { color: #fff; transition-delay: 0s; }
 .nav__fly { display: block; width: max-content; font-size: 15px; line-height: 1.2; white-space: nowrap; transform-origin: 0 0; will-change: transform; }
 .nav__brand { font-weight: 600; text-transform: uppercase; letter-spacing: .01em; }
-.nav__role { opacity: .6; }
 .nav__about {
   margin-left: auto; display: flex; align-items: center; gap: 10px;
   font-size: 15px; font-weight: 500; line-height: 1.2;
@@ -344,9 +341,8 @@ body.is-ready .album { opacity: 1; transform: none; }
   body { font-size: 16px; }
   .nav { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 16px 16px 14px calc(var(--stripe) + 16px); background: var(--bg); }
   .nav__brand { grid-column: 1; grid-row: 1; }
-  .nav__about { grid-column: 2; grid-row: 1 / span 2; }
+  .nav__about { grid-column: 2; grid-row: 1; }
   body.is-loading .nav, body.menu-open .nav { background: transparent; }
-  .nav__role { grid-column: 1; grid-row: 2; font-size: 13px; }
   .about__cols { grid-template-columns: 1fr; }
   .intro { position: relative; top: auto; left: auto; width: auto; max-width: none; padding: 100px 16px 0 calc(var(--stripe) + 16px); }
   .intro__text { display: block; }

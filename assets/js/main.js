@@ -99,7 +99,6 @@
   /* ---------- Loader: nav text starts big inside the dark loader ---------- */
   const flyPairs = [
     [document.querySelector('.nav__brand'), document.querySelector('.loader__ph--brand')],
-    [document.querySelector('.nav__role'), document.querySelector('.loader__ph--role')],
   ];
   let leaving = false;
   function placeInLoader() {
