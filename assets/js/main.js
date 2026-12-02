@@ -56,7 +56,12 @@
     a.className = 'album__thumb';
     a.href = '#' + id;
     a.setAttribute('aria-label', `${pad(i + 1)} ${title}`);
-    a.innerHTML = `<img src="${img}" alt="" loading="lazy" decoding="async">`;
+    a.innerHTML = `<img class="thumb__base" src="${img}" alt="" decoding="async"><img class="thumb__focus" src="${img}" alt="" decoding="async">`;
+    a.addEventListener('mousemove', (e) => {
+      const r = a.getBoundingClientRect();
+      a.style.setProperty('--fx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+      a.style.setProperty('--fy', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+    });
     a.addEventListener('click', (e) => {
       e.preventDefault();
       scrollToWork(works.indexOf(w));

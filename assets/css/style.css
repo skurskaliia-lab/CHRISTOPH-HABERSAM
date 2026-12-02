@@ -217,10 +217,27 @@ body.is-ready .album { opacity: 1; transform: none; }
   transition: transform .6s var(--ease-out), opacity .6s;
   opacity: .5;
 }
-.album__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-.album__thumb:hover img { transform: scale(1.08); }
+/* inactive thumbs: dimmed + out of focus; hover = radial focus that follows the pointer */
+@property --focus-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.album__thumb { position: relative; }
+.album__thumb img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06);
+  transition: transform .8s var(--ease-out), filter .6s ease;
+}
+.album__thumb .thumb__base { filter: blur(4px); }
+.album__thumb.is-active .thumb__base { filter: none; }
+.album__thumb .thumb__focus {
+  --focus-r: 0px;
+  -webkit-mask-image: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 0, #000 var(--focus-r), transparent calc(var(--focus-r) + 26px));
+          mask-image: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 0, #000 var(--focus-r), transparent calc(var(--focus-r) + 26px));
+  transition: --focus-r .7s var(--ease-out), transform .8s var(--ease-out);
+}
 .album__thumb.is-active { opacity: 1; }
-.album__thumb:hover { opacity: .8; }
+.album__thumb:hover { opacity: 1; }
+.album__thumb:hover img { transform: scale(1.12); }
+.album__thumb:hover .thumb__base { filter: blur(4px); }
+.album__thumb:hover .thumb__focus { --focus-r: 34px; }
 
 /* ---------------- Camera dial (focus-scale index) ---------------- */
 .dial {
@@ -334,7 +351,6 @@ body.is-ready .dial { opacity: 1; }
   cursor: pointer; transition: background .35s, border-color .35s;
 }
 .fmt span small { color: var(--muted); font-size: 12px; margin-left: 4px; transition: color .35s; }
-.fmt:hover span { background: #f6f6f6; }
 .fmt input:checked + span { background: var(--accent); position: relative; z-index: 1; }
 .fmt input:checked + span small { color: var(--ink); }
 .fmt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
