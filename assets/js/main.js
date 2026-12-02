@@ -85,6 +85,7 @@
     active = -1;
     renumber();
     if (typeof measure === 'function') measure();
+    if (typeof buildDial === 'function' && dialTrack) { buildDial(); }
   }
   renumber();
 
@@ -291,11 +292,66 @@
 
   function scrollToWork(i) { snapTo(i); }
 
+  /* ---------- Camera dial: focus-scale ticks, red needle marks the active photo ---------- */
+  const dial = document.querySelector('.dial');
+  const dialTrack = document.querySelector('.js-dial');
+  const dialExif = document.querySelector('.js-dial-exif');
+  const MINOR = 5;                                   // ticks per photo
+  let dialTicks = [], dialLabels = [], tickGap = 14, dialMouseY = null;
+  function buildDial() {
+    dialTrack.innerHTML = '';
+    dialTicks = []; dialLabels = [];
+    const pad = 3 * MINOR;
+    for (let t = -pad; t <= (works.length - 1) * MINOR + pad; t++) {
+      const el = document.createElement('span');
+      const major = t % MINOR === 0 && t >= 0 && t <= (works.length - 1) * MINOR;
+      el.className = 'dial__tick' + (major ? ' is-major' : '');
+      el.style.top = `${t * tickGap}px`;
+      dialTrack.appendChild(el);
+      dialTicks.push({ el, t, major });
+      if (major) {
+        const k = t / MINOR;
+        const lb = document.createElement('button');
+        lb.type = 'button';
+        lb.tabIndex = -1;
+        lb.className = 'dial__label';
+        lb.style.top = `${t * tickGap}px`;
+        lb.innerHTML = `${pad2(k + 1)}<b>${works[k].dataset.title}</b>`;
+        lb.addEventListener('click', () => scrollToWork(k));
+        dialTrack.appendChild(lb);
+        dialLabels.push(lb);
+      }
+    }
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  buildDial();
+  dial.addEventListener('mousemove', (e) => {
+    const r = dial.querySelector('.dial__window').getBoundingClientRect();
+    dialMouseY = e.clientY - r.top - r.height / 2;
+  });
+  dial.addEventListener('mouseleave', () => { dialMouseY = null; });
+
+  function updateDial() {
+    const offset = -current * MINOR * tickGap;
+    dialTrack.style.transform = `translate3d(0, ${offset}px, 0)`;
+    dialTicks.forEach(({ el, t, major }) => {
+      const y = t * tickGap + offset;                // distance from the needle
+      let g = Math.exp(-Math.pow(y / 60, 2));        // lens-like magnification near the needle
+      if (dialMouseY !== null) g = Math.max(g, 0.8 * Math.exp(-Math.pow((y - dialMouseY) / 34, 2)));
+      const w = (major ? 16 : 8) + g * 26;
+      el.style.width = `${w}px`;
+      el.style.opacity = (0.35 + g * 0.65).toFixed(3);
+      el.style.background = g > 0.5 ? '#1b1b1b' : '';
+    });
+  }
+
   function setActive(i) {
     if (i === active) return;
     active = i;
     works.forEach((w, k) => w.classList.toggle('is-active', k === i));
     thumbs.forEach((t, k) => t.classList.toggle('is-active', k === i));
+    dialLabels.forEach((l, k) => l.classList.toggle('is-active', k === i));
+    dialExif.textContent = `FRAME ${pad2(i + 1)}/${pad2(works.length)}`;
     indexEl.textContent = pad(i + 1);
     indexEl.classList.remove('roll'); void indexEl.offsetWidth; indexEl.classList.add('roll');
   }
@@ -312,6 +368,7 @@
     if (Math.abs(target - current) < 0.0005) current = target;
     track.style.transform = `translate3d(0, ${-current * step}px, 0)`;
     setActive(Math.round(target));
+    updateDial();
 
     mx += (mouseX - mx) * 0.06;
     my += (mouseY - my) * 0.06;
@@ -335,6 +392,7 @@
     const fTop = footer.getBoundingClientRect().top;
     const hide = fTop < vh * 0.85;
     album.classList.toggle('is-hidden', hide);
+    dial.classList.toggle('is-hidden', hide);
     intro.style.opacity = hide && window.innerWidth > 860 ? 0 : '';
 
     requestAnimationFrame(frame);

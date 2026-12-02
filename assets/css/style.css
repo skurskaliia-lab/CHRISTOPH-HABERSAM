@@ -227,6 +227,48 @@ body.is-ready .album { opacity: 1; transform: none; }
   pointer-events: none;
 }
 
+/* ---------------- Camera dial (focus-scale index) ---------------- */
+.dial {
+  --tick-gap: 14px;
+  position: fixed; z-index: 6; top: 50%;
+  right: calc(clamp(40px, 6vw, 120px) + var(--thumb-w) + 26px + clamp(24px, 2.6vw, 48px));
+  width: 150px; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0; transition: opacity .9s ease .9s;
+}
+body.is-ready .dial { opacity: 1; }
+.dial.is-hidden { opacity: 0 !important; pointer-events: none; transition-delay: 0s; }
+.dial__rec { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--muted); }
+.dial__rec i { width: 7px; height: 7px; border-radius: 50%; background: #e5372b; animation: rec 1.6s steps(1) infinite; }
+@keyframes rec { 50% { opacity: .15; } }
+.dial__window {
+  position: relative; width: 100%; height: 340px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+}
+.dial__track { position: absolute; right: 0; top: 50%; width: 100%; will-change: transform; }
+.dial__tick {
+  position: absolute; right: 0; height: 1.5px; width: 10px;
+  margin-top: -.75px; background: #b9b9b9; transform-origin: right center;
+}
+.dial__tick.is-major { background: #8a8a8a; }
+.dial__label {
+  position: absolute; right: 56px; transform: translateY(-50%);
+  font-size: 12px; line-height: 1; color: #9a9a9a; white-space: nowrap;
+  background: none; border: 0; padding: 4px 0; cursor: pointer;
+  transition: color .4s, font-size .4s;
+}
+.dial__label b { font-weight: 500; margin-left: 6px; display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; opacity: 0; transition: max-width .6s var(--ease), opacity .4s; }
+.dial__label.is-active { color: var(--ink); font-size: 13px; }
+.dial__label.is-active b { max-width: 110px; opacity: 1; }
+.dial__needle {
+  position: absolute; right: -2px; top: 50%; width: 44px; height: 2.5px; margin-top: -1.25px;
+  background: #e5372b; border-radius: 2px;
+}
+.dial__readout { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 1200px) { .dial { display: none; } }
+
 /* ---------------- Works (center) ---------------- */
 .works {
   position: relative; z-index: 2;
@@ -240,7 +282,14 @@ body.is-ready .album { opacity: 1; transform: none; }
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   padding: 76px 0 20px;
 }
-.work__inner { width: var(--w); }
+.work__inner { width: var(--w); container-type: inline-size; }
+.work__formats { flex-wrap: nowrap; }
+.fmt { flex: 1 1 auto; }
+.fmt span { text-align: center; white-space: nowrap; }
+@container (max-width: 420px) {
+  .fmt span { padding: 8px 6px; font-size: 14px; }
+  .fmt span small { display: none; }
+}
 .work__meta {
   display: inline-flex; border: 1px solid var(--line); margin-bottom: 18px; font-size: 15px;
 }
