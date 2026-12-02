@@ -139,7 +139,12 @@
     let x = innerWidth / 2, y = innerHeight / 2, angle = 0, scale = 1, target = null, wasLocked = false, last = performance.now();
     document.documentElement.classList.add('has-tc');
 
-    const pick = (el) => (el && el.closest ? el.closest(SEL) : null);
+    const pick = (el) => {
+      const t = el && el.closest ? el.closest(SEL) : null;
+      // an element can ask the cursor to frame one of its children instead (data-cursor-focus=".selector")
+      const focus = t && t.dataset.cursorFocus ? t.querySelector(t.dataset.cursorFocus) : null;
+      return focus || t;
+    };
     addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; tc.classList.add('is-on'); }, { passive: true });
     document.addEventListener('mouseover', (e) => { target = pick(e.target); });
     document.addEventListener('mouseleave', () => tc.classList.remove('is-on'));
