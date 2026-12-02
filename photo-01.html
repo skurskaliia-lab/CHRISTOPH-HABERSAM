@@ -26,8 +26,13 @@
   <!-- ============ NAVBAR ============ -->
   <header class="nav">
     <a class="nav__brand nav__fly" href="index.html" data-transition="curtain"><span class="split">Christoph Habersam</span></a>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+      <span class="lang__knob" aria-hidden="true"></span>
+      <button class="lang__opt" type="button" data-lang="en" aria-pressed="true" lang="en"><svg class="flag" viewBox="0 0 60 30" width="20" height="12" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="fl-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fl-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></button>
+      <button class="lang__opt" type="button" data-lang="de" aria-pressed="false" lang="de"><svg class="flag" viewBox="0 0 5 3" width="20" height="12" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>DE</span></button>
+    </div>
     <button class="nav__about" type="button" aria-expanded="false" aria-controls="about-panel">
-      <span class="nav__about-text"><span>About</span><span>Close</span></span>
+      <span class="nav__about-text"><span data-i18n="nav.about">About</span><span data-i18n="nav.close">Close</span></span>
       <i class="nav__plus" aria-hidden="true"></i>
     </button>
   </header>
@@ -37,23 +42,45 @@
     <div class="menu__bg"></div>
     <div class="menu__panel">
       <div class="about">
-        <p class="about__lead"><span class="mask"><span>Christoph Habersam is a creative photographer working with hard light, people and the things they leave behind.</span></span></p>
+        <figure class="about__quote ab-in">
+          <span class="about__avatar" aria-hidden="true">CH</span>
+          <div>
+            <blockquote data-i18n="about.quote">“Telling stories through images, expressing my Weltschmerz, taking nice? photos, capturing light just to show it to you? Honestly, I don’t really know what I’m doing here. All the more reason I’m truly grateful to share a glimpse of my work with you…”</blockquote>
+            <figcaption>Chris Habersam</figcaption>
+          </div>
+        </figure>
+
+        <h2 class="about__lead"><span class="mask"><span data-i18n="about.lead"><strong>Chris Habersam</strong> is an independent artist and photographer from Austria</span></span></h2>
+
+        <div class="about__body ab-in">
+          <p data-i18n="about.p1">His conceptual photography lives in tension between observation and subtle staging.</p>
+          <p class="about__accent" data-i18n="about.p2">Totally different things matter when everything non-essential falls away.</p>
+          <p data-i18n="about.p3">That exact mindset lives inside his digital as well as his analog work.</p>
+          <p data-i18n="about.p4">The result is a collection of timeless statement pieces, part of them in strictly limited, signed editions.</p>
+        </div>
+
+        <div class="about__cta ab-in">
+          <a class="about__btn" href="mailto:hello@christophhabersam.com"><span data-i18n="about.cta">Get in touch</span> <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
+          <a class="about__link" href="https://www.instagram.com/ch_chrishabersam/" target="_blank" rel="noopener"><span data-i18n="about.ig">Follow on Instagram</span> <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
+        </div>
+
         <div class="about__cols">
           <div class="about__col">
-            <h3>Services</h3>
-            <p>Portraits<br>Documentary<br>Editorial<br>Fine art prints</p>
-          </div>
-          <div class="about__col">
-            <h3>Contact</h3>
+            <h3 data-i18n="footer.contact">Contact</h3>
             <p><a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a><br>
-               <a href="tel:+430000000000">+43 000 000 0000</a><br>Salzburg, Austria</p>
+               <a href="tel:+430000000000">+43 000 000 0000</a><br><span data-i18n="footer.place">Salzburg, Austria</span></p>
           </div>
           <div class="about__col">
-            <h3>Follow</h3>
-            <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><br>
+            <h3 data-i18n="footer.follow">Follow</h3>
+            <p><a href="https://www.instagram.com/ch_chrishabersam/" target="_blank" rel="noopener">Instagram</a><br>
                <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a></p>
           </div>
+          <div class="about__col">
+            <h3 data-i18n="footer.prints">Prints</h3>
+            <p data-i18n="footer.prints.text">Archival pigment prints on Hahnemühle Photo Rag, signed and numbered. Editions of 25 per format. Shipping worldwide.</p>
+          </div>
         </div>
+        <div class="about__foot">© <span class="js-year">2026</span> Chris Habersam</div>
       </div>
     </div>
   </div>
@@ -77,60 +104,60 @@
       </div>
 
       <div class="pd-hero__info">
-        <div class="work__meta pd-in" style="--d:0"><span>No. 01</span><span>Colour</span><span>Still life</span></div>
+        <div class="work__meta pd-in" style="--d:0"><span><span data-i18n="work.no">No.</span> 01</span><span data-i18n="term.Colour">Colour</span><span data-i18n="term.Stilllife">Still life</span></div>
         <h1 class="pd-title"><span class="mask"><span>Twenty</span></span></h1>
-        <p class="pd-lead pd-in" style="--d:2">A crumpled twenty-euro note, half swallowed by a dune. In the hard afternoon light it is the only thing in the frame that does not belong to the desert.</p>
+        <p class="pd-lead pd-in" style="--d:2" data-i18n="pd.lead">A crumpled twenty-euro note, half swallowed by a dune. In the hard afternoon light it is the only thing in the frame that does not belong to the desert.</p>
 
         <div class="pd-buy pd-in" style="--d:3">
           <div class="pd-buy__row">
-            <span class="pd-buy__label">Fine art print</span>
+            <span class="pd-buy__label" data-i18n="pd.print">Fine art print</span>
             <span class="work__price pd-price" aria-live="polite"><span class="js-price">€ 320</span></span>
           </div>
           <fieldset class="work__formats pd-formats">
-            <legend>Print format</legend>
+            <legend data-i18n="work.formats">Print format</legend>
           </fieldset>
-          <a class="pd-order js-order" href="mailto:hello@christophhabersam.com">Order print <i><svg class="arrow" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
-          <p class="pd-note">Signed and numbered · Edition of 25 per format · Ships worldwide</p>
+          <a class="pd-order js-order" href="mailto:hello@christophhabersam.com"><span data-i18n="work.order">Order print</span> <i><svg class="arrow" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a>
+          <p class="pd-note" data-i18n="pd.note">Signed and numbered · Edition of 25 per format · Ships worldwide</p>
         </div>
 
         <dl class="pd-specs pd-in" style="--d:4">
-          <div><dt>Category</dt><dd>Colour · Still life</dd></div>
-          <div><dt>Series</dt><dd>Found objects</dd></div>
-          <div><dt>Print</dt><dd>Archival pigment print</dd></div>
-          <div><dt>Paper</dt><dd>Hahnemühle Photo Rag</dd></div>
-          <div><dt>Formats</dt><dd>30×40 — 70×100 cm</dd></div>
-          <div><dt>Edition</dt><dd>25 per format, signed</dd></div>
+          <div><dt data-i18n="pd.category">Category</dt><dd data-i18n="pd.category.v">Colour · Still life</dd></div>
+          <div><dt data-i18n="pd.series">Series</dt><dd data-i18n="pd.series.v">Found objects</dd></div>
+          <div><dt data-i18n="pd.printtype">Print</dt><dd data-i18n="pd.printtype.v">Archival pigment print</dd></div>
+          <div><dt data-i18n="pd.paper">Paper</dt><dd>Hahnemühle Photo Rag</dd></div>
+          <div><dt data-i18n="pd.formats">Formats</dt><dd>30×40 — 70×100 cm</dd></div>
+          <div><dt data-i18n="pd.edition">Edition</dt><dd data-i18n="pd.edition.v">25 per format, signed</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="pd-story">
-      <p class="pd-kicker pd-sv">About the photograph</p>
-      <p class="pd-story__text pd-sv">Money only means something where someone agrees on its value. Out here, between the ridges of sand, the note is just paper and colour — a small, bright piece of litter that the wind will cover by evening.</p>
-      <p class="pd-story__text pd-story__text--small pd-sv">The photograph belongs to an ongoing series about found objects: things people leave behind, photographed exactly where they were found, without staging, in hard natural light.</p>
+      <p class="pd-kicker pd-sv" data-i18n="pd.aboutphoto">About the photograph</p>
+      <p class="pd-story__text pd-sv" data-i18n="pd.story1">Money only means something where someone agrees on its value. Out here, between the ridges of sand, the note is just paper and colour — a small, bright piece of litter that the wind will cover by evening.</p>
+      <p class="pd-story__text pd-story__text--small pd-sv" data-i18n="pd.story2">The photograph belongs to an ongoing series about found objects: things people leave behind, photographed exactly where they were found, without staging, in hard natural light.</p>
     </section>
 
     <section class="pd-details" aria-label="Details">
-      <p class="pd-kicker pd-sv">Details</p>
+      <p class="pd-kicker pd-sv" data-i18n="pd.details">Details</p>
       <div class="pd-details__grid">
         <figure class="pd-crop pd-sv" style="--pos: 70% 75%; --zoom: 2.2">
           <div class="pd-crop__frame"><img src="assets/img/photo-01.webp" alt="" loading="lazy" decoding="async"></div>
-          <figcaption><span>01</span> The note</figcaption>
+          <figcaption><span>01</span> <b data-i18n="pd.crop1">The note</b></figcaption>
         </figure>
         <figure class="pd-crop pd-sv" style="--pos: 45% 70%; --zoom: 2.6">
           <div class="pd-crop__frame"><img src="assets/img/photo-01.webp" alt="" loading="lazy" decoding="async"></div>
-          <figcaption><span>02</span> The shadow</figcaption>
+          <figcaption><span>02</span> <b data-i18n="pd.crop2">The shadow</b></figcaption>
         </figure>
         <figure class="pd-crop pd-sv" style="--pos: 80% 38%; --zoom: 2.4">
           <div class="pd-crop__frame"><img src="assets/img/photo-01.webp" alt="" loading="lazy" decoding="async"></div>
-          <figcaption><span>03</span> The horizon</figcaption>
+          <figcaption><span>03</span> <b data-i18n="pd.crop3">The horizon</b></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="pd-next">
       <a class="pd-next__link" href="index.html#work-2" data-transition="curtain" data-cursor-focus=".pd-next__name">
-        <span class="pd-kicker">Next photograph</span>
+        <span class="pd-kicker" data-i18n="pd.next">Next photograph</span>
         <span class="pd-next__row">
           <span class="pd-next__title"><span class="pd-next__num">02</span><span class="pd-next__name">Bite</span></span>
           <span class="pd-next__img"><img src="assets/img/photo-02.webp" alt="" loading="lazy" decoding="async"></span>
@@ -143,22 +170,22 @@
   <footer class="footer" id="contact">
     <div class="footer__top">
       <div class="footer__col" id="prints">
-        <h3>Prints</h3>
-        <p>Archival pigment prints on Hahnemühle Photo Rag, signed and numbered. Editions of 25 per format. Shipping worldwide.</p>
+        <h3 data-i18n="footer.prints">Prints</h3>
+        <p data-i18n="footer.prints.text">Archival pigment prints on Hahnemühle Photo Rag, signed and numbered. Editions of 25 per format. Shipping worldwide.</p>
       </div>
       <div class="footer__col" id="about">
-        <h3>About</h3>
-        <p>Christoph Habersam is an Austrian photographer working with hard natural light, people and the things they leave behind.</p>
+        <h3 data-i18n="footer.about">About</h3>
+        <p data-i18n="footer.about.text">Chris Habersam is an independent artist and photographer from Austria.</p>
       </div>
       <div class="footer__col">
-        <h3>Contact</h3>
+        <h3 data-i18n="footer.contact">Contact</h3>
         <p><a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a><br>
            <a href="tel:+430000000000">+43 000 000 0000</a><br>
-           Salzburg, Austria</p>
+           <span data-i18n="footer.place">Salzburg, Austria</span></p>
       </div>
       <div class="footer__col">
-        <h3>Follow</h3>
-        <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><br>
+        <h3 data-i18n="footer.follow">Follow</h3>
+        <p><a href="https://www.instagram.com/ch_chrishabersam/" target="_blank" rel="noopener">Instagram</a><br>
            <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a></p>
       </div>
     </div>
@@ -167,10 +194,11 @@
     </div>
     <div class="footer__bottom">
       <span>© <span class="js-year">2026</span> Christoph Habersam</span>
-      <a href="#top" class="js-top">Back to top ↑</a>
+      <a href="#top" class="js-top" data-i18n="footer.top">Back to top ↑</a>
     </div>
   </footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/photo.js"></script>
 </body>

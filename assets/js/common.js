@@ -156,6 +156,38 @@
   const yearEl = document.querySelector('.js-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- Language (EN / DE) ---------- */
+  const DICT = window.CH_I18N || { en: {} };
+  let lang = 'en';
+  try { const saved = localStorage.getItem('ch-lang'); if (saved && DICT[saved]) lang = saved; } catch (e) {}
+  const t = (key) => (DICT[lang] && DICT[lang][key] != null ? DICT[lang][key] : (DICT.en[key] != null ? DICT.en[key] : null));
+  const switcher = document.querySelector('.lang');
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(el.dataset.i18n); if (v != null && el.innerHTML !== v) el.innerHTML = v; });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { const v = t(el.dataset.i18nTitle); if (v != null) el.title = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = t(el.dataset.i18nAria); if (v != null) el.setAttribute('aria-label', v); });
+    if (switcher) {
+      switcher.dataset.active = lang;
+      switcher.querySelectorAll('.lang__opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    }
+  }
+  function setLang(next) {
+    if (!DICT[next] || next === lang) return;
+    lang = next;
+    try { localStorage.setItem('ch-lang', lang); } catch (e) {}
+    if (reduced) { applyLang(); document.dispatchEvent(new CustomEvent('ch:lang')); return; }
+    body.classList.add('lang-fade');                 // texts dip out, swap, and come back
+    setTimeout(() => {
+      applyLang();
+      document.dispatchEvent(new CustomEvent('ch:lang'));
+      requestAnimationFrame(() => body.classList.remove('lang-fade'));
+    }, 220);
+  }
+  if (switcher) switcher.querySelectorAll('.lang__opt').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  applyLang();
+  if (yearEl) document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
   /* ---------- Target cursor (corners lock onto hovered elements) ---------- */
   (function targetCursor() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -231,5 +263,5 @@
     })(last);
   })();
 
-  window.CH = { reduced, pad, euro, FORMATS, startLoader, setMenu, goCurtain, store, arrival };
+  window.CH = { reduced, pad, euro, FORMATS, startLoader, setMenu, goCurtain, store, arrival, t, applyLang, setLang, get lang() { return lang; } };
 })();

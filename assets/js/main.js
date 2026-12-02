@@ -2,6 +2,7 @@
 (() => {
   const body = document.body;
   const { reduced, pad, euro, FORMATS } = window.CH;
+  const term = (v) => 'term.' + String(v || '').replace(/[^a-z]/gi, '');
 
   /* ---------- Build works + album thumbs from data attributes ---------- */
   let works = [...document.querySelectorAll('.work')];
@@ -15,7 +16,7 @@
     const [place, year] = (meta || '').split('·').map((s) => s.trim());
 
     w.innerHTML = `<div class="work__inner">
-      <div class="work__meta"><span>No. ${pad(i + 1)}</span><span>${place || ''}</span><span>${year || ''}</span></div>
+      <div class="work__meta"><span class="js-no">No. ${pad(i + 1)}</span><span data-i18n="${term(place)}">${place || ''}</span><span data-i18n="${term(year)}">${year || ''}</span></div>
       ${page ? `<a class="work__frame js-to-photo" href="${page}" aria-label="${title} — view photograph">` : '<div class="work__frame">'}
         <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" decoding="async">
       ${page ? '</a>' : '</div>'}
@@ -24,14 +25,14 @@
         <span class="work__price" aria-live="polite"><span>${euro(base)}</span></span>
       </div>
       <fieldset class="work__formats">
-        <legend>Print format for ${title}</legend>
+        <legend><span data-i18n="work.formats">Print format</span> — ${title}</legend>
         ${FORMATS.map((f, k) => `
           <label class="fmt">
             <input type="radio" name="${id}-fmt" value="${k}" ${k === 0 ? 'checked' : ''}>
             <span>${f.size}<small>cm</small></span>
           </label>`).join('')}
       </fieldset>
-      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}">Order print <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a></div>`;
+      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}"><span data-i18n="work.order">Order print</span> <i><svg class="arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></i></a></div>`;
 
     const priceEl = w.querySelector('.work__price span');
     const order = w.querySelector('.work__order');
@@ -69,7 +70,7 @@
 
   function renumber() {
     works.forEach((w, k) => {
-      w.querySelector('.work__meta span').textContent = `No. ${pad(k + 1)}`;
+      w.querySelector('.js-no').textContent = `${window.CH.t('work.no')} ${pad(k + 1)}`;
     });
     if (totalEl) totalEl.textContent = pad(works.length);
   }
@@ -83,6 +84,8 @@
     if (typeof buildDial === 'function' && dialTrack) { buildDial(); }
   }
   renumber();
+  window.CH.applyLang();
+  document.addEventListener('ch:lang', () => { renumber(); const a = active; active = -1; if (a >= 0) setActive(a); });
 
 
   /* ---------- Gallery → photo page: the clicked photo flies on, no dark screen ---------- */
@@ -263,7 +266,7 @@
     works.forEach((w, k) => w.classList.toggle('is-active', k === i));
     thumbs.forEach((t, k) => t.classList.toggle('is-active', k === i));
     dialLabels.forEach((l, k) => l.classList.toggle('is-active', k === i));
-    dialExif.textContent = `FRAME ${pad2(i + 1)}/${pad2(works.length)}`;
+    dialExif.textContent = `${window.CH.t('dial.frame')} ${pad2(i + 1)}/${pad2(works.length)}`;
 
   }
 

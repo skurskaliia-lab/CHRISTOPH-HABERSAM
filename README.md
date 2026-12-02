@@ -28,3 +28,7 @@ A work on the home page links to its own page via `data-page`, e.g.
 `<article class="work" data-page="photo-01.html" ...>`. To add a page for another photo,
 copy `photo-01.html`, change the image, texts and specs, and set `BASE` (price) in `assets/js/photo.js`
 — or ask to make the page data-driven.
+
+## Languages (EN / DE)
+All texts live in `assets/js/i18n.js` (`en` and `de`). Elements carry `data-i18n="key"`; the English text is also
+written in the HTML as a fallback. The choice is remembered per browser.
