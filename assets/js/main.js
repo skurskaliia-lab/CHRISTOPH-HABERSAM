@@ -321,7 +321,7 @@
         lb.className = 'dial__label';
         lb.style.top = `${t * tickGap}px`;
         lb.innerHTML = `${pad2(k + 1)}<b>${works[k].dataset.title}</b>`;
-        lb.addEventListener('click', () => scrollToWork(k));
+        lb.addEventListener('click', (e) => { if (dialDragged) { e.preventDefault(); return; } scrollToWork(k); });
         dialTrack.appendChild(lb);
         dialLabels.push(lb);
       }
@@ -334,6 +334,42 @@
     dialMouseY = e.clientY - r.top - r.height / 2;
   });
   dial.addEventListener('mouseleave', () => { dialMouseY = null; });
+
+  // Drag the dial like a focus ring: the scale follows the pointer, the page scrubs with it
+  let dialDrag = null, dialDragged = false;
+  const dialWin = dial.querySelector('.dial__window');
+  dialWin.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dialDrag = { y: e.clientY, from: current, id: e.pointerId };
+    dialDragged = false;
+  });
+  dialWin.addEventListener('pointermove', (e) => {
+    if (!dialDrag) return;
+    const dy = e.clientY - dialDrag.y;
+    if (!dialDragged && Math.abs(dy) > 4) {
+      dialDragged = true;
+      dialWin.setPointerCapture(dialDrag.id);   // capture only once it is a real drag, so label clicks still work
+      cancelAnimationFrame(anim); animating = false;
+      dial.classList.add('is-dragging');
+    }
+    if (!dialDragged) return;
+    const f = Math.max(0, Math.min(works.length - 1, dialDrag.from - dy / (MINOR * tickGap)));
+    const i = Math.min(works.length - 2, Math.floor(f));
+    const a = sectionTop(works[Math.max(0, i)]);
+    const b = works.length > 1 ? sectionTop(works[i + 1]) : a;
+    window.scrollTo(0, a + (b - a) * (f - i));
+  });
+  const endDialDrag = () => {
+    if (!dialDrag) return;
+    dialDrag = null;
+    dial.classList.remove('is-dragging');
+    if (dialDragged) {
+      snapTo(Math.round(fractionalIndex()));
+      setTimeout(() => { dialDragged = false; }, 0);
+    }
+  };
+  dialWin.addEventListener('pointerup', endDialDrag);
+  dialWin.addEventListener('pointercancel', endDialDrag);
 
   function updateDial() {
     const offset = -current * MINOR * tickGap;
@@ -455,7 +491,7 @@
       else { animating = false; snapEnd = performance.now(); }
     })(t0);
   }
-  const blocked = () => body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
+  const blocked = () => (dialDrag !== null) || body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
   const pageStep = (dir) => snapTo(anchor + dir);
 
   // Soft magnet: native scrolling stays free; when it stops, settle on a block.
