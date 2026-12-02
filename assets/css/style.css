@@ -17,7 +17,7 @@
 
   --ease: cubic-bezier(.77, 0, .175, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
-  --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font: "Commissioner", "Helvetica Neue", Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
