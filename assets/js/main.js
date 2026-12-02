@@ -207,11 +207,15 @@
       let goal = base;
       if (target && target.isConnected) {
         const r = target.getBoundingClientRect();
+        // breathing room around the element: generous for text links/buttons, tight for images
+        const small = r.height < 80;
+        const px = BW + (small ? 14 : 6);
+        const py = BW + (small ? 10 : 6);
         goal = [
-          [r.left - BW - x, r.top - BW - y],
-          [r.right + BW - CS - x, r.top - BW - y],
-          [r.right + BW - CS - x, r.bottom + BW - CS - y],
-          [r.left - BW - x, r.bottom + BW - CS - y],
+          [r.left - px - x, r.top - py - y],
+          [r.right + px - CS - x, r.top - py - y],
+          [r.right + px - CS - x, r.bottom + py - CS - y],
+          [r.left - px - x, r.bottom + py - CS - y],
         ];
         // settle rotation to the nearest quarter turn (corners are symmetric)
         angle = ((angle % 90) + 135) % 90 - 45;
