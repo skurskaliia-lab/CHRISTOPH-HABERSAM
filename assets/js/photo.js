@@ -100,7 +100,8 @@
       const sec = heroFrame.closest('.pd-hero');
       const span = Math.max(1, sec.offsetHeight - innerHeight * 0.5);
       const prog = Math.max(0, Math.min(1, window.scrollY / span));
-      hero.style.transform = `translate3d(0, ${((prog - 0.5) * -18 * heroK).toFixed(2)}%, 0)`;
+      const amp = window.innerWidth <= 860 ? 9 : 18;   // phones: small overscan, small travel
+      hero.style.transform = `translate3d(0, ${((prog - 0.5) * -amp * heroK).toFixed(2)}%, 0)`;
       crops.forEach((c) => {
         const cr = c.getBoundingClientRect();
         if (cr.bottom < 0 || cr.top > innerHeight) return;

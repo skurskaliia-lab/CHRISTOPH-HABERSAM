@@ -145,6 +145,7 @@
   let current = 0;   // smoothed fractional index for the strip
   let active = -1;
   let focusY = null;
+  const phone = window.matchMedia('(max-width: 860px)');
   let mouseX = 0, mouseY = 0, mx = 0, my = 0;
 
   function measure() {
@@ -306,7 +307,9 @@
       if (reduced) { img.style.transform = 'scale(1.04)'; return; }
       const isA = k === active;
       // vertical-only scroll parallax (image is 130% of the frame: ±11% of travel)
-      const ty = Math.max(-11, Math.min(11, p * -14));
+      // phones: the frame keeps the photo's own ratio with only a small overscan, so the travel is smaller
+      const lim = phone.matches ? 4.5 : 11;
+      const ty = Math.max(-lim, Math.min(lim, p * (phone.matches ? -8 : -14)));
       img.style.transform = `translate3d(0, ${ty.toFixed(2)}%, 0)`;
     });
 

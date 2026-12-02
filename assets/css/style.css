@@ -650,3 +650,9 @@ html, body { overscroll-behavior: none; }
   padding-left: clamp(24px, 5vw, 80px);
 }
 .footer--about .footer__name span { transform: none; }
+
+/* phones: photo frames follow the original aspect ratio, with ~10% overscan for the parallax */
+@media (max-width: 860px) {
+  .work__frame { height: calc(var(--w) / var(--ratio) * 0.96); }
+  .work__img { top: -5%; height: 110%; transform: none; }
+}

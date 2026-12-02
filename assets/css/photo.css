@@ -168,3 +168,8 @@ body.is-ready .pd-frame { clip-path: inset(0 0 0 0 round var(--r)); }
   .pd-next__img { width: 28vw; }
 }
 .pd { overflow-x: clip; }
+
+@media (max-width: 860px) {
+  .pd-frame { width: 100%; aspect-ratio: calc(var(--ratio) / 0.96); }
+  .pd-frame__img { top: -5%; height: 110%; transform: none; }
+}
