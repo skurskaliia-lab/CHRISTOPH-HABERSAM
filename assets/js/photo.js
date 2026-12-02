@@ -46,17 +46,32 @@
     Object.assign(clone.style, { left: `${flip.x}px`, top: `${flip.y}px`, width: `${flip.w}px`, height: `${flip.h}px` });
     clone.innerHTML = `<img src="${flip.src}" alt="">`;
     body.appendChild(clone);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    // FLIP with transform + clip-path only (GPU-friendly, smooth on phones)
+    const start = () => {
       const t = heroFrame.getBoundingClientRect();
-      const ease = 'cubic-bezier(.77,0,.175,1)';
-      clone.style.transition = ['left', 'top', 'width', 'height'].map((p) => `${p} 1s ${ease}`).join(', ');
-      Object.assign(clone.style, { left: `${t.left}px`, top: `${t.top}px`, width: `${t.width}px`, height: `${t.height}px` });
-      reveal();                                    // text and the rest of the page come in meanwhile
-      setTimeout(() => {
+      const sc = Math.max(flip.w / t.width, flip.h / t.height);
+      const vw = flip.w / sc, vh = flip.h / sc;                  // visible part, in target coordinates
+      const iL = (t.width - vw) / 2, iT = (t.height - vh) / 2;
+      const tx = flip.x - t.left - iL * sc, ty = flip.y - t.top - iT * sc;
+      Object.assign(clone.style, { left: `${t.left}px`, top: `${t.top}px`, width: `${t.width}px`, height: `${t.height}px`,
+        transformOrigin: '0 0', willChange: 'transform, clip-path', borderRadius: '0' });
+      const r = 5;
+      const dur = window.matchMedia('(max-width: 860px)').matches ? 900 : 1000;
+      const anim = clone.animate([
+        { transform: `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`, clipPath: `inset(${iT}px ${iL}px ${iT}px ${iL}px round ${r / sc}px)` },
+        { transform: 'translate3d(0, 0, 0) scale(1)', clipPath: `inset(0px 0px 0px 0px round ${r}px)` },
+      ], { duration: dur, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      setTimeout(reveal, 180);                     // text comes in once the photo is already moving
+      anim.onfinish = () => {
         heroFrame.classList.add('is-landed');
         requestAnimationFrame(() => { clone.remove(); document.documentElement.classList.remove('arrive-flip'); });
-      }, 1020);
-    }));
+      };
+    };
+    // place the clone at its start position first, wait until the image is decoded, then fly
+    Object.assign(clone.style, { left: `${flip.x}px`, top: `${flip.y}px`, width: `${flip.w}px`, height: `${flip.h}px` });
+    const img = clone.querySelector('img');
+    const go = () => requestAnimationFrame(() => requestAnimationFrame(start));
+    (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(go);
   } else {
     document.documentElement.classList.remove('arrive-flip');
     reveal();
