@@ -14,7 +14,7 @@
   const pad = (n) => String(n).padStart(2, '0');
 
   /* ---------- Build works + album thumbs from data attributes ---------- */
-  const works = [...document.querySelectorAll('.work')];
+  let works = [...document.querySelectorAll('.work')];
   const track = document.querySelector('.js-track');
 
   works.forEach((w, i) => {
@@ -27,7 +27,7 @@
     w.innerHTML = `
       <div class="work__meta"><span>No. ${pad(i + 1)}</span><span>${place || ''}</span><span>${year || ''}</span></div>
       <div class="work__frame">
-        <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">
+        <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" decoding="async">
       </div>
       <div class="work__head">
         <h2 class="work__title">${title}</h2>
@@ -59,11 +59,35 @@
     a.innerHTML = `<img src="${img}" alt="" loading="lazy" decoding="async">`;
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      scrollToWork(i);
+      scrollToWork(works.indexOf(w));
     });
     track.appendChild(a);
+
+    // Frame takes the photo's own proportions; a missing file removes the work.
+    const im = w.querySelector('.work__img');
+    const frameEl = w.querySelector('.work__frame');
+    const setRatio = () => { if (im.naturalWidth) frameEl.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`; };
+    if (im.complete && im.naturalWidth) setRatio(); else im.addEventListener('load', setRatio);
+    im.addEventListener('error', () => removeWork(w, a));
   });
-  const thumbs = [...track.children];
+  let thumbs = [...track.children];
+  const totalEl = document.querySelector('.js-total');
+
+  function renumber() {
+    works.forEach((w, k) => {
+      w.querySelector('.work__meta span').textContent = `No. ${pad(k + 1)}`;
+    });
+    totalEl.textContent = pad(works.length);
+  }
+  function removeWork(w, a) {
+    works = works.filter((x) => x !== w);
+    thumbs = thumbs.filter((x) => x !== a);
+    w.remove(); a.remove();
+    active = -1;
+    renumber();
+    if (typeof measure === 'function') measure();
+  }
+  renumber();
 
   /* ---------- Loader ---------- */
   const countEl = document.querySelector('.js-count');
@@ -209,12 +233,12 @@
       if (r.bottom < -100 || r.top > vh + 100) return;
       const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 around centre
       const img = w.querySelector('.work__img');
-      if (reduced) { img.style.transform = 'scale(1.1)'; return; }
+      if (reduced) { img.style.transform = 'scale(1.04)'; return; }
       const isA = k === active;
-      const ty = p * -14;                      // % scroll parallax
+      const ty = p * -6;                       // % scroll parallax
       const tx = isA ? mx * -3 : 0;            // % pointer parallax on active image
       const tyM = isA ? my * -3 : 0;
-      const s = isA ? 1.12 : 1.18;
+      const s = isA ? 1.06 : 1.1;
       img.style.transform = `translate3d(${tx}%, ${ty + tyM}%, 0) scale(${s})`;
     });
 

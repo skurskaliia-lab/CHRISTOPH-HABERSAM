@@ -254,10 +254,10 @@ body.is-ready .album { opacity: 1; transform: none; }
 }
 .work.is-in .work__frame { clip-path: inset(0 0 0 0); }
 .work__img {
-  position: absolute; left: 0; top: -15%;
-  width: 100%; height: 130%; object-fit: cover;
+  position: absolute; left: 0; top: -6%;
+  width: 100%; height: 112%; object-fit: cover;
   will-change: transform;
-  transform: translate3d(0,0,0) scale(1.25);
+  transform: translate3d(0,0,0) scale(1.2);
   transition: transform 1.6s var(--ease-out);
 }
 .work.is-settled .work__img { transition: none; }
