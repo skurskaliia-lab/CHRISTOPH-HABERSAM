@@ -193,6 +193,28 @@
   applyLang();
   if (yearEl) document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- Footer name: always exactly as wide as the footer content ---------- */
+  (function fitFooterName() {
+    const box = document.querySelector('.footer__name');
+    const txt = box && box.querySelector('span');
+    if (!txt) return;
+    const fit = () => {
+      const cs = getComputedStyle(box);
+      const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      let size = 100;
+      box.style.fontSize = size + 'px';
+      for (let k = 0; k < 3; k++) {                 // converge (kerning/letter-spacing do not scale perfectly linearly)
+        const w = txt.getBoundingClientRect().width;
+        if (!w) return;
+        size = size * avail / w;
+        box.style.fontSize = size.toFixed(2) + 'px';
+      }
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+  })();
+
   /* ---------- About portrait parallax ---------- */
   (function aboutParallax() {
     const panelEl = document.querySelector('.menu__panel');

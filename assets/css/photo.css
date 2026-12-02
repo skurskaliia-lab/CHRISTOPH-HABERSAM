@@ -155,3 +155,7 @@ body.is-ready .pd-frame { clip-path: inset(0 0 0 0 round var(--r)); }
 .pd-crop__frame, .pd-next__img, .pd-order { border-radius: var(--r); }
 .pd-next.is-in .pd-next__img { clip-path: inset(0 0 0 0 round var(--r)); }
 .pd-frame::after { display: none; }
+
+/* print formats always fit the info column */
+.pd-buy { container-type: inline-size; }
+.pd .fmt { min-width: 0; }
