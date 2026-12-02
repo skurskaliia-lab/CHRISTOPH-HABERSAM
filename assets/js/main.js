@@ -24,7 +24,7 @@
     w.id = id;
     const [place, year] = (meta || '').split('·').map((s) => s.trim());
 
-    w.innerHTML = `
+    w.innerHTML = `<div class="work__inner">
       <div class="work__meta"><span>No. ${pad(i + 1)}</span><span>${place || ''}</span><span>${year || ''}</span></div>
       <div class="work__frame">
         <img class="work__img" src="${img}" alt="${title} — photograph by Christoph Habersam" decoding="async">
@@ -41,7 +41,7 @@
             <span>${f.size}<small>cm</small></span>
           </label>`).join('')}
       </fieldset>
-      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}">Order print <i>→</i></a>`;
+      <a class="work__order" href="mailto:hello@christophhabersam.com?subject=${encodeURIComponent('Print order: ' + title)}">Order print <i>→</i></a></div>`;
 
     const priceEl = w.querySelector('.work__price span');
     const order = w.querySelector('.work__order');
@@ -65,8 +65,7 @@
 
     // Frame takes the photo's own proportions; a missing file removes the work.
     const im = w.querySelector('.work__img');
-    const frameEl = w.querySelector('.work__frame');
-    const setRatio = () => { if (im.naturalWidth) frameEl.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`; };
+    const setRatio = () => { if (im.naturalWidth) w.style.setProperty('--ratio', (im.naturalWidth / im.naturalHeight).toFixed(4)); };
     if (im.complete && im.naturalWidth) setRatio(); else im.addEventListener('load', setRatio);
     im.addEventListener('error', () => removeWork(w, a));
   });
@@ -173,10 +172,10 @@
   panel.querySelector('.menu__bg').addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   document.querySelector('.js-top').addEventListener('click', (e) => {
-    e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    e.preventDefault(); snapTo(0);
   });
   document.querySelector('.nav__brand').addEventListener('click', (e) => {
-    e.preventDefault(); setMenu(false); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    e.preventDefault(); setMenu(false); snapTo(0);
   });
   document.querySelector('.js-year').textContent = new Date().getFullYear();
 
@@ -290,11 +289,7 @@
     return centers.length - 1;
   }
 
-  function scrollToWork(i) {
-    const f = works[i].getBoundingClientRect();
-    const y = window.scrollY + f.top + f.height / 2 - window.innerHeight / 2;
-    window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
-  }
+  function scrollToWork(i) { snapTo(i); }
 
   function setActive(i) {
     if (i === active) return;
@@ -351,4 +346,85 @@
   measure();
   current = fractionalIndex();
   requestAnimationFrame(frame);
+
+  /* ---------- Magnetic paging: one swipe / wheel gesture = one photo block ---------- */
+  function sections() { return [...works, footer]; }
+  function sectionTop(el) {
+    if (el === footer) return document.documentElement.scrollHeight - window.innerHeight;
+    const r = el.getBoundingClientRect();
+    return window.scrollY + r.top + r.height / 2 - window.innerHeight / 2;
+  }
+  function nearestIndex() {
+    const list = sections();
+    let best = 0, dist = Infinity;
+    list.forEach((el, i) => {
+      const d = Math.abs(sectionTop(el) - window.scrollY);
+      if (d < dist) { dist = d; best = i; }
+    });
+    return best;
+  }
+
+  let animating = false, quietUntil = 0, anim = 0;
+  function snapTo(i) {
+    const list = sections();
+    i = Math.max(0, Math.min(list.length - 1, i));
+    const from = window.scrollY;
+    const to = Math.round(sectionTop(list[i]));
+    cancelAnimationFrame(anim);
+    if (reduced || Math.abs(to - from) < 2) { window.scrollTo(0, to); return; }
+    const dur = Math.min(1100, 650 + Math.abs(to - from) * 0.15);
+    const t0 = performance.now();
+    animating = true;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + (to - from) * ease(t));
+      if (t < 1) anim = requestAnimationFrame(step);
+      else { animating = false; quietUntil = performance.now() + 120; }
+    })(t0);
+  }
+  const blocked = () => body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
+  const pageStep = (dir) => snapTo(nearestIndex() + dir);
+
+  // Wheel / trackpad: one gesture moves one block; inertia tails are swallowed
+  let wheelAcc = 0, lastWheel = 0;
+  window.addEventListener('wheel', (e) => {
+    if (blocked() || e.ctrlKey) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now - lastWheel > 220) wheelAcc = 0;     // new gesture
+    lastWheel = now;
+    if (animating || now < quietUntil) { quietUntil = now + 160; return; }
+    wheelAcc += e.deltaY;
+    if (Math.abs(wheelAcc) > 24) { pageStep(Math.sign(wheelAcc)); wheelAcc = 0; }
+  }, { passive: false });
+
+  // Touch swipe
+  let touchY = null;
+  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', (e) => { if (!blocked() && touchY !== null) e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchend', (e) => {
+    if (blocked() || touchY === null) return;
+    const dy = touchY - e.changedTouches[0].clientY;
+    touchY = null;
+    if (Math.abs(dy) > 40) pageStep(Math.sign(dy));
+  }, { passive: true });
+
+  // Keyboard
+  window.addEventListener('keydown', (e) => {
+    if (blocked() || e.target.closest('input, textarea, select')) return;
+    const down = ['ArrowDown', 'PageDown', ' '].includes(e.key);
+    const up = ['ArrowUp', 'PageUp'].includes(e.key);
+    if (e.key === 'Home') { e.preventDefault(); snapTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); snapTo(sections().length - 1); }
+    else if (down || up) { e.preventDefault(); pageStep(down ? 1 : -1); }
+  });
+
+  // Scrollbar drags or anything else: settle on the nearest block when scrolling stops
+  let settleT = 0;
+  window.addEventListener('scroll', () => {
+    if (animating || blocked()) return;
+    clearTimeout(settleT);
+    settleT = setTimeout(() => { if (!animating) snapTo(nearestIndex()); }, 180);
+  }, { passive: true });
 })();
