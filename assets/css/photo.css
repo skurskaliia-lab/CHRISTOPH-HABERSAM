@@ -153,3 +153,4 @@ html.arrive-flip .pd-frame.is-landed { opacity: 1; }
 body.is-ready .pd-frame { clip-path: inset(0 0 0 0 round var(--r)); }
 .pd-crop__frame, .pd-next__img, .pd-order { border-radius: var(--r); }
 .pd-next.is-in .pd-next__img { clip-path: inset(0 0 0 0 round var(--r)); }
+.pd-frame::after { display: none; }
