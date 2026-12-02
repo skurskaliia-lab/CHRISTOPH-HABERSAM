@@ -312,7 +312,8 @@ body.is-ready .dial { opacity: 1; }
 /* one work = one screen; JS pages between blocks (magnetic scroll) */
 .work {
   --ratio: .8;
-  --w: min(var(--work-w), calc(max(180px, var(--vh) - var(--chrome)) * var(--ratio)));
+  /* never narrower than the row of print formats (~440px); tall photos are then cropped to fit the screen */
+  --w: clamp(min(440px, var(--work-w)), calc(max(180px, var(--vh) - var(--chrome)) * var(--ratio)), var(--work-w));
   min-height: var(--vh);
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   padding: 58px 0 72px;
@@ -333,7 +334,7 @@ body.is-ready .dial { opacity: 1; }
 
 .work__frame {
   position: relative; overflow: hidden;
-  aspect-ratio: var(--ratio); background: #ececec;
+  aspect-ratio: auto; height: min(calc(var(--w) / var(--ratio)), calc(max(180px, var(--vh) - var(--chrome)))); background: #ececec;
   clip-path: inset(100% 0 0 0);
   transition: clip-path 1.4s var(--ease);
 }
@@ -364,7 +365,7 @@ a.work__frame { display: block; }
 .work__price span.roll { animation: roll .6s var(--ease-out); }
 
 .work__formats {
-  display: flex; flex-wrap: wrap; margin: 16px 0 0; padding: 0; border: 0;
+  display: flex; flex-wrap: nowrap; margin: 16px 0 0; padding: 0; border: 0;
 }
 .work__formats legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .fmt { position: relative; }
