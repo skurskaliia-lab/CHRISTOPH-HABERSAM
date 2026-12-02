@@ -26,7 +26,7 @@ for i, p in enumerate(P):
     s = sub1(s, r'<meta name="description" content=".*?">', f'<meta name="description" content="{html.escape(p["t"])} — a photograph by Christoph Habersam ({html.escape(cat_en.replace("&amp;","&"))}). Signed, numbered fine art print in four formats.">')
     # per-page texts (after the shared dictionary)
     s = re.sub(r'\n  <script>\n    /\* page texts \*/.*?</script>', '', s, flags=re.S)
-    s = sub1(s, r'(<script src="assets/js/i18n\.js"></script>)', lambda m: m.group(1) + '\n  <script>\n    /* page texts */\n    Object.assign(CH_I18N.en, ' + json.dumps(en, ensure_ascii=False) + ');\n    Object.assign(CH_I18N.de, ' + json.dumps(de, ensure_ascii=False) + ');\n  </script>')
+    s = sub1(s, r'(<script src="assets/js/i18n\.js(?:\?v=\d+)?"></script>)', lambda m: m.group(1) + '\n  <script>\n    /* page texts */\n    Object.assign(CH_I18N.en, ' + json.dumps(en, ensure_ascii=False) + ');\n    Object.assign(CH_I18N.de, ' + json.dumps(de, ensure_ascii=False) + ');\n  </script>')
     s = sub1(s, r'<main class="pd"[^>]*>', f'<main class="pd" id="top" data-price="{p["price"]}">')
     s = sub1(s, r'<div class="pd-frame" style="--ratio: [\d.]+">', f'<div class="pd-frame" style="--ratio: {p["ratio"]}">')
     s = sub1(s, r'(<img class="pd-frame__img js-hero" src=")[^"]+(" alt=")[^"]*(")', lambda m: f'{m.group(1)}assets/img/photo-{no}.webp{m.group(2)}{html.escape(p["alt"])}, photograph by Christoph Habersam{m.group(3)}')

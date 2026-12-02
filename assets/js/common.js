@@ -193,14 +193,20 @@
   applyLang();
   if (yearEl) document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+  // "Back to top" inside the About panel scrolls the panel
+  document.querySelectorAll('.js-panel-top').forEach((el) => el.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('.menu__panel').scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  }));
+
   /* ---------- Footer name: always exactly as wide as the footer content ---------- */
   (function fitFooterName() {
-    const box = document.querySelector('.footer__name');
-    const txt = box && box.querySelector('span');
-    if (!txt) return;
-    const fit = () => {
+    const boxes = [...document.querySelectorAll('.footer__name')];
+    const fitOne = (box) => {
+      const txt = box.querySelector('span');
       const cs = getComputedStyle(box);
       const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!txt || !avail) return;
       let size = 100;
       box.style.fontSize = size + 'px';
       for (let k = 0; k < 3; k++) {                 // converge (kerning/letter-spacing do not scale perfectly linearly)
@@ -210,9 +216,11 @@
         box.style.fontSize = size.toFixed(2) + 'px';
       }
     };
+    const fit = () => boxes.forEach(fitOne);
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', fit);
+    document.querySelector('.nav__about')?.addEventListener('click', () => requestAnimationFrame(fit));
   })();
 
   /* ---------- About portrait parallax ---------- */

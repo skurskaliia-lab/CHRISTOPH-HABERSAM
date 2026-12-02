@@ -643,3 +643,10 @@ body { max-width: 100%; overflow-x: hidden; }
 /* no rubber-band / overscroll past the top or the bottom of the page (desktop and phones) */
 html, body { overscroll-behavior: none; }
 .menu__panel { overscroll-behavior: contain; }
+
+/* About panel ends with the same footer as the pages, full-bleed */
+.footer--about {
+  margin: 96px calc(-1 * clamp(24px, 6vw, 110px)) -48px;
+  padding-left: clamp(24px, 5vw, 80px);
+}
+.footer--about .footer__name span { transform: none; }
