@@ -429,51 +429,35 @@
     return best;
   }
 
-  let animating = false, quietUntil = 0, anim = 0;
+  let animating = false, anim = 0;
   function snapTo(i) {
     const list = sections();
     i = Math.max(0, Math.min(list.length - 1, i));
+    anchor = i;
     const from = window.scrollY;
     const to = Math.round(sectionTop(list[i]));
     cancelAnimationFrame(anim);
     if (reduced || Math.abs(to - from) < 2) { window.scrollTo(0, to); return; }
-    const dur = Math.min(1100, 650 + Math.abs(to - from) * 0.15);
+    const dur = Math.min(800, 380 + Math.abs(to - from) * 0.25);
     const t0 = performance.now();
     animating = true;
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
     (function step(now) {
       const t = Math.min(1, (now - t0) / dur);
       window.scrollTo(0, from + (to - from) * ease(t));
       if (t < 1) anim = requestAnimationFrame(step);
-      else { animating = false; quietUntil = performance.now() + 120; }
+      else { animating = false; }
     })(t0);
   }
   const blocked = () => body.classList.contains('is-loading') || body.classList.contains('is-leaving') || body.classList.contains('menu-open');
-  const pageStep = (dir) => snapTo(nearestIndex() + dir);
+  const pageStep = (dir) => snapTo(anchor + dir);
 
-  // Wheel / trackpad: one gesture moves one block; inertia tails are swallowed
-  let wheelAcc = 0, lastWheel = 0;
-  window.addEventListener('wheel', (e) => {
-    if (blocked() || e.ctrlKey) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now - lastWheel > 220) wheelAcc = 0;     // new gesture
-    lastWheel = now;
-    if (animating || now < quietUntil) { quietUntil = now + 160; return; }
-    wheelAcc += e.deltaY;
-    if (Math.abs(wheelAcc) > 24) { pageStep(Math.sign(wheelAcc)); wheelAcc = 0; }
-  }, { passive: false });
-
-  // Touch swipe
-  let touchY = null;
-  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchmove', (e) => { if (!blocked() && touchY !== null) e.preventDefault(); }, { passive: false });
-  window.addEventListener('touchend', (e) => {
-    if (blocked() || touchY === null) return;
-    const dy = touchY - e.changedTouches[0].clientY;
-    touchY = null;
-    if (Math.abs(dy) > 40) pageStep(Math.sign(dy));
-  }, { passive: true });
+  // Soft magnet: native scrolling stays free; when it stops, settle on a block.
+  // Any deliberate push (one wheel notch, a short swipe) moves to the next photo.
+  let anchor = 0;                                  // block we were resting on
+  const interrupt = () => { if (animating) { cancelAnimationFrame(anim); animating = false; } };
+  window.addEventListener('wheel', interrupt, { passive: true });
+  window.addEventListener('touchstart', interrupt, { passive: true });
 
   // Keyboard
   window.addEventListener('keydown', (e) => {
@@ -485,11 +469,17 @@
     else if (down || up) { e.preventDefault(); pageStep(down ? 1 : -1); }
   });
 
-  // Scrollbar drags or anything else: settle on the nearest block when scrolling stops
   let settleT = 0;
   window.addEventListener('scroll', () => {
     if (animating || blocked()) return;
     clearTimeout(settleT);
-    settleT = setTimeout(() => { if (!animating) snapTo(nearestIndex()); }, 180);
+    settleT = setTimeout(() => {
+      if (animating) return;
+      const list = sections();
+      const delta = window.scrollY - sectionTop(list[anchor] || list[0]);
+      let to = nearestIndex();
+      if (to === anchor && Math.abs(delta) > 50) to = anchor + Math.sign(delta);
+      snapTo(to);
+    }, 140);
   }, { passive: true });
 })();
