@@ -231,9 +231,9 @@ body.is-ready .album { opacity: 1; transform: none; }
 .dial {
   --tick-gap: 14px;
   position: fixed; z-index: 6; top: 50%;
-  right: calc(clamp(40px, 6vw, 120px) + var(--thumb-w) + 26px + clamp(24px, 2.6vw, 48px));
-  width: 150px; transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+  left: 30px;
+  width: 170px; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
   font-variant-numeric: tabular-nums;
   opacity: 0; transition: opacity .9s ease .9s;
 }
@@ -247,14 +247,14 @@ body.is-ready .dial { opacity: 1; }
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
 }
-.dial__track { position: absolute; right: 0; top: 50%; width: 100%; will-change: transform; }
+.dial__track { position: absolute; left: 0; top: 50%; width: 100%; will-change: transform; }
 .dial__tick {
-  position: absolute; right: 0; height: 1.5px; width: 10px;
-  margin-top: -.75px; background: #b9b9b9; transform-origin: right center;
+  position: absolute; left: 0; height: 1.5px; width: 10px;
+  margin-top: -.75px; background: #b9b9b9; transform-origin: left center;
 }
 .dial__tick.is-major { background: #8a8a8a; }
 .dial__label {
-  position: absolute; right: 56px; transform: translateY(-50%);
+  position: absolute; left: 56px; transform: translateY(-50%);
   font-size: 12px; line-height: 1; color: #9a9a9a; white-space: nowrap;
   background: none; border: 0; padding: 4px 0; cursor: pointer;
   transition: color .4s, font-size .4s;
@@ -263,11 +263,11 @@ body.is-ready .dial { opacity: 1; }
 .dial__label.is-active { color: var(--ink); font-size: 13px; }
 .dial__label.is-active b { max-width: 110px; opacity: 1; }
 .dial__needle {
-  position: absolute; right: -2px; top: 50%; width: 44px; height: 2.5px; margin-top: -1.25px;
+  position: absolute; left: -2px; top: 50%; width: 44px; height: 2.5px; margin-top: -1.25px;
   background: #e5372b; border-radius: 2px;
 }
 .dial__readout { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
-@media (max-width: 1200px) { .dial { display: none; } }
+@media (max-width: 860px) { .dial { display: none; } }
 
 /* ---------------- Works (center) ---------------- */
 .works {

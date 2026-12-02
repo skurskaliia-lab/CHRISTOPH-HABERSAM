@@ -76,7 +76,7 @@
     works.forEach((w, k) => {
       w.querySelector('.work__meta span').textContent = `No. ${pad(k + 1)}`;
     });
-    totalEl.textContent = pad(works.length);
+    if (totalEl) totalEl.textContent = pad(works.length);
   }
   function removeWork(w, a) {
     works = works.filter((x) => x !== w);
@@ -259,9 +259,7 @@
 
   /* ---------- Scroll-driven: parallax, active work, album strip ---------- */
   const album = document.querySelector('.album');
-  const indexEl = document.querySelector('.js-index');
   const footer = document.querySelector('.footer');
-  const intro = document.querySelector('.intro');
   let centers = [];
   let step = 0;
   let current = 0;   // smoothed fractional index for the strip
@@ -352,8 +350,7 @@
     thumbs.forEach((t, k) => t.classList.toggle('is-active', k === i));
     dialLabels.forEach((l, k) => l.classList.toggle('is-active', k === i));
     dialExif.textContent = `FRAME ${pad2(i + 1)}/${pad2(works.length)}`;
-    indexEl.textContent = pad(i + 1);
-    indexEl.classList.remove('roll'); void indexEl.offsetWidth; indexEl.classList.add('roll');
+
   }
 
   window.addEventListener('mousemove', (e) => {
@@ -393,7 +390,6 @@
     const hide = fTop < vh * 0.85;
     album.classList.toggle('is-hidden', hide);
     dial.classList.toggle('is-hidden', hide);
-    intro.style.opacity = hide && window.innerWidth > 860 ? 0 : '';
 
     requestAnimationFrame(frame);
   }
