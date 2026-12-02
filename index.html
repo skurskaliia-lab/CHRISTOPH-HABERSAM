@@ -12,63 +12,70 @@
 </head>
 <body class="is-loading">
 
-  <!-- ============ LOADER ============ -->
+  <!-- ============ LOADER (dark) — its text becomes the navbar ============ -->
   <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <div class="loader__name">
-        <span class="line"><span>Christoph</span></span>
-        <span class="line"><span>Habersam</span></span>
+    <div class="loader__stage">
+      <span class="loader__ph loader__ph--brand">Christoph Habersam</span>
+      <span class="loader__ph loader__ph--role">Creative Photographer</span>
+    </div>
+    <div class="loader__bottom">
+      <span class="loader__label">Portfolio · Edition 2026</span>
+      <span class="loader__count"><span class="js-count">0</span>%</span>
+    </div>
+    <div class="loader__bar"><span class="js-bar"></span></div>
+  </div>
+
+  <div class="stripe" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav">
+    <a class="nav__brand nav__fly" href="#top"><span class="split">Christoph Habersam</span></a>
+    <span class="nav__role nav__fly"><span class="split">Creative Photographer</span></span>
+    <button class="nav__about" type="button" aria-expanded="false" aria-controls="about-panel">
+      <span class="nav__about-text"><span>About</span><span>Close</span></span>
+      <i class="nav__plus" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <!-- ============ ABOUT OVERLAY ============ -->
+  <div class="menu" id="about-panel" aria-hidden="true" role="dialog" aria-label="About">
+    <div class="menu__bg"></div>
+    <div class="menu__panel">
+      <div class="about">
+        <p class="about__lead"><span class="mask"><span>Christoph Habersam is a creative photographer working with hard light, people and the things they leave behind.</span></span></p>
+        <div class="about__cols">
+          <div class="about__col">
+            <h3>Services</h3>
+            <p>Portraits<br>Documentary<br>Editorial<br>Fine art prints</p>
+          </div>
+          <div class="about__col">
+            <h3>Contact</h3>
+            <p><a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a><br>
+               <a href="tel:+430000000000">+43 000 000 0000</a><br>Salzburg, Austria</p>
+          </div>
+          <div class="about__col">
+            <h3>Follow</h3>
+            <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><br>
+               <a href="https://behance.net/" target="_blank" rel="noopener">Behance</a></p>
+          </div>
+        </div>
       </div>
-      <div class="loader__bottom">
-        <span class="loader__label">Fine art photography</span>
-        <span class="loader__count"><span class="js-count">0</span>%</span>
-      </div>
-      <div class="loader__bar"><span class="js-bar"></span></div>
     </div>
   </div>
 
-  <!-- ============ CHROME ============ -->
-  <div class="stripe" aria-hidden="true"></div>
-
-  <a class="logo" href="#top" aria-label="Christoph Habersam — home">
-    <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
-      <rect x="2" y="6"  width="40" height="5" />
-      <rect x="2" y="14" width="40" height="5" />
-      <rect x="2" y="22" width="40" height="5" />
-      <rect x="2" y="30" width="40" height="5" />
-      <rect x="2" y="38" width="40" height="3" />
-    </svg>
-  </a>
-
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-    <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="menu-btn__text">
-      <span data-label="Menu">Menu</span>
-      <span data-label="Close">Close</span>
-    </span>
-  </button>
-
-  <!-- ============ MENU OVERLAY ============ -->
-  <nav class="menu" id="menu" aria-hidden="true">
-    <div class="menu__bg"></div>
-    <div class="menu__panel">
-      <ul class="menu__list">
-        <li><a href="#work"><span class="menu__num">01</span><span class="menu__txt">Work</span></a></li>
-        <li><a href="#prints"><span class="menu__num">02</span><span class="menu__txt">Prints</span></a></li>
-        <li><a href="#about"><span class="menu__num">03</span><span class="menu__txt">About</span></a></li>
-        <li><a href="#contact"><span class="menu__num">04</span><span class="menu__txt">Contact</span></a></li>
-      </ul>
-      <div class="menu__foot">
-        <a href="mailto:hello@christophhabersam.com">hello@christophhabersam.com</a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-  </nav>
+  <!-- ============ TARGET CURSOR ============ -->
+  <div class="tc" aria-hidden="true">
+    <span class="tc__dot"></span>
+    <span class="tc__c tc__c--tl"></span>
+    <span class="tc__c tc__c--tr"></span>
+    <span class="tc__c tc__c--br"></span>
+    <span class="tc__c tc__c--bl"></span>
+  </div>
 
   <!-- ============ INTRO (left, sticky) ============ -->
   <aside class="intro" id="top">
     <p class="intro__eyebrow reveal">Edition 2026</p>
-    <h1 class="intro__title reveal">Christoph<br>Habersam</h1>
+    <h1 class="intro__title reveal">Selected<br>Works</h1>
     <p class="intro__text reveal">Documentary and fine art photography: people, found objects and the light that falls on them. Every photograph is available as a signed, numbered print.</p>
     <div class="intro__index reveal" aria-live="polite">
       <span class="intro__index-num"><span class="js-index">01</span></span>

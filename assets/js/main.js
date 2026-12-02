@@ -89,7 +89,34 @@
   }
   renumber();
 
-  /* ---------- Loader ---------- */
+  /* ---------- Split nav text into letters ---------- */
+  document.querySelectorAll('.split').forEach((el) => {
+    el.setAttribute('aria-label', el.textContent);
+    el.innerHTML = [...el.textContent].map((c, i) =>
+      `<span class="ch" aria-hidden="true" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  });
+
+  /* ---------- Loader: nav text starts big inside the dark loader ---------- */
+  const flyPairs = [
+    [document.querySelector('.nav__brand'), document.querySelector('.loader__ph--brand')],
+    [document.querySelector('.nav__role'), document.querySelector('.loader__ph--role')],
+  ];
+  let leaving = false;
+  function placeInLoader() {
+    if (leaving) return;
+    flyPairs.forEach(([el, ph]) => {
+      el.style.transition = 'none';
+      el.style.transform = 'none';
+      const a = el.getBoundingClientRect();
+      const b = ph.getBoundingClientRect();
+      const sc = b.width / a.width;
+      el.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${sc})`;
+    });
+  }
+  placeInLoader();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInLoader);
+  window.addEventListener('resize', placeInLoader);
+
   const countEl = document.querySelector('.js-count');
   const barEl = document.querySelector('.js-bar');
   const firstImgs = works.slice(0, 2).map((w) => w.querySelector('img'));
@@ -97,7 +124,7 @@
   const onImg = () => { loaded++; };
   firstImgs.forEach((im) => (im.complete ? onImg() : (im.addEventListener('load', onImg), im.addEventListener('error', onImg))));
 
-  const MIN_TIME = reduced ? 200 : 1800;
+  const MIN_TIME = reduced ? 200 : 2200;
   const start = performance.now();
   let shown = 0;
   (function tick(now) {
@@ -109,46 +136,100 @@
     countEl.textContent = Math.floor(shown);
     barEl.style.transform = `scaleX(${shown / 100})`;
     if (shown < 100) requestAnimationFrame(tick);
-    else finishLoading();
+    else setTimeout(finishLoading, reduced ? 0 : 250);
   })(start);
 
   // Safety net: never keep visitors behind the loader for long
   setTimeout(() => { if (body.classList.contains('is-loading')) { loaded = firstImgs.length; } }, 6000);
 
   function finishLoading() {
+    placeInLoader();
+    leaving = true;
     body.classList.add('is-leaving');
+    // 1) the big text flies into the navbar
+    void document.body.offsetWidth;
+    flyPairs.forEach(([el], k) => {
+      el.style.transition = reduced ? 'none' : `transform 1.15s cubic-bezier(.77,0,.175,1) ${k * 0.06}s`;
+      el.style.transform = 'none';
+    });
+    // 2) the dark panel lifts away, the page appears
     setTimeout(() => {
-      body.classList.remove('is-loading');
+      body.classList.remove('is-loading', 'is-leaving');
       body.classList.add('is-ready');
-      if (location.hash === '' ) window.scrollTo(0, 0);
+      if (location.hash === '') window.scrollTo(0, 0);
       observeWorks();
-    }, reduced ? 0 : 550);
+      flyPairs.forEach(([el]) => { el.style.transition = ''; el.style.transform = ''; });
+    }, reduced ? 0 : 1000);
   }
 
-  /* ---------- Menu ---------- */
-  const menuBtn = document.querySelector('.menu-btn');
-  const menu = document.getElementById('menu');
+  /* ---------- About overlay ---------- */
+  const aboutBtn = document.querySelector('.nav__about');
+  const panel = document.getElementById('about-panel');
   const setMenu = (open) => {
     body.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-hidden', String(!open));
+    aboutBtn.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-hidden', String(!open));
   };
-  menuBtn.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
-  menu.querySelector('.menu__bg').addEventListener('click', () => setMenu(false));
+  aboutBtn.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+  panel.querySelector('.menu__bg').addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-  menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.querySelector(a.getAttribute('href'));
-    setMenu(false);
-    setTimeout(() => target && target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }), 500);
-  }));
   document.querySelector('.js-top').addEventListener('click', (e) => {
     e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
-  document.querySelector('.logo').addEventListener('click', (e) => {
+  document.querySelector('.nav__brand').addEventListener('click', (e) => {
     e.preventDefault(); setMenu(false); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
   document.querySelector('.js-year').textContent = new Date().getFullYear();
+
+  /* ---------- Target cursor (corners lock onto hovered elements) ---------- */
+  (function targetCursor() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const SEL = 'a, button, label.fmt, .album__thumb, .work__frame, .cursor-target';
+    const CS = 12, BW = 3;                       // corner size, border width
+    const SPIN = 360 / 2000;                     // deg per ms
+    const tc = document.querySelector('.tc');
+    const corners = [...tc.querySelectorAll('.tc__c')];
+    const base = [[-CS * 1.5, -CS * 1.5], [CS * 0.5, -CS * 1.5], [CS * 0.5, CS * 0.5], [-CS * 1.5, CS * 0.5]];
+    const pos = base.map((p) => [...p]);
+    let x = innerWidth / 2, y = innerHeight / 2, angle = 0, scale = 1, target = null, last = performance.now();
+    document.documentElement.classList.add('has-tc');
+
+    const pick = (el) => (el && el.closest ? el.closest(SEL) : null);
+    addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; tc.classList.add('is-on'); }, { passive: true });
+    document.addEventListener('mouseover', (e) => { target = pick(e.target); });
+    document.addEventListener('mouseleave', () => tc.classList.remove('is-on'));
+    addEventListener('scroll', () => { target = pick(document.elementFromPoint(x, y)); }, { passive: true });
+    addEventListener('mousedown', () => tc.classList.add('is-down'));
+    addEventListener('mouseup', () => tc.classList.remove('is-down'));
+
+    (function loop(now) {
+      const dt = Math.min(64, now - last); last = now;
+      let goal = base;
+      if (target && target.isConnected) {
+        const r = target.getBoundingClientRect();
+        goal = [
+          [r.left - BW - x, r.top - BW - y],
+          [r.right + BW - CS - x, r.top - BW - y],
+          [r.right + BW - CS - x, r.bottom + BW - CS - y],
+          [r.left - BW - x, r.bottom + BW - CS - y],
+        ];
+        // settle rotation to the nearest quarter turn (corners are symmetric)
+        angle = ((angle % 90) + 135) % 90 - 45;
+        angle += (0 - angle) * 0.2;
+      } else {
+        angle = (angle + SPIN * dt) % 360;
+      }
+      const k = target ? 0.28 : 0.18;
+      pos.forEach((p, i) => {
+        p[0] += (goal[i][0] - p[0]) * k;
+        p[1] += (goal[i][1] - p[1]) * k;
+        corners[i].style.transform = `translate3d(${p[0]}px, ${p[1]}px, 0)`;
+      });
+      scale += ((tc.classList.contains('is-down') ? 0.9 : 1) - scale) * 0.3;
+      tc.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${scale})`;
+      requestAnimationFrame(loop);
+    })(last);
+  })();
 
   /* ---------- Reveal on enter ---------- */
   function observeWorks() {
