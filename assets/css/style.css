@@ -577,7 +577,7 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
 
 /* About button keeps one width in every language (EN "About/Close", DE "Über mich/Schließen"),
    so the language toggle next to it never shifts; text is right-aligned towards the + */
-.nav__about { min-width: calc(5.4em + 21px); justify-content: flex-end; }
+.nav__about { min-width: calc(5.4em + 21px); justify-content: center; }
 .nav__about-inner { display: inline-flex; align-items: center; gap: 10px; }
 .nav__about-text { text-align: right; }
 .lang { align-self: center; }
@@ -624,3 +624,7 @@ body.menu-open .menu::after { opacity: 1; transition-delay: .6s; }
 
 /* About portrait: gentle parallax (scroll + pointer), see common.js */
 .about__portrait img { transform: scale(1.14); will-change: transform; }
+
+/* toggle and About sit as one group */
+.lang { margin-right: 10px; }
+@media (max-width: 560px) { .lang { margin-right: 4px; } }
